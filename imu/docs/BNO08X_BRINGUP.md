@@ -22,7 +22,8 @@ BNO085/BNO086 IMU를 ROS 2(Humble)에서 쓰기까지 겪은 일을 정리하는
 | RViz 자세 시각화 | ✅ | `view_imu.launch.py` — imu_world(ENU)→bno085 TF + GY-BNO08X 보드 URDF, 31 fps → [010] |
 | 5 V 내부 풀업 차단 | ✅ | 펌웨어에서 끔, 모듈 3.3 V 풀업으로 정상 동작 → [010] |
 | 프레임 정렬 (로봇 장착 방향·TF) | ⬜ | |
-| Isaac Sim 연동 | ⬜ | 방향 검토만 → [011] |
+| 쿼터니언 발행 확인 | ✅ | `/imu` orientation (ROS 순서 x,y,z,w), |q|=1.0000, 100 Hz → [014] |
+| Isaac Sim IMU (5.1) | ✅ | 트윈: 실물↔시뮬 자세 차 0.22°(보드)·0.26°(BHL) → [015], `isaac_sim/README.md` |
 
 ---
 
@@ -237,6 +238,15 @@ ros2 topic echo /imu --once
 - **추정**: Uno 를 짧은 간격으로 두 번 리셋 → I2C 전송 도중 끊겨 버스/센서 SHTP 상태가 꼬였거나, 흐르는 리포트 사이에서 제품 ID 응답을 40 패킷 안에 못 찾음.
 - **영향**: 플래시에 저장된 보정이 다시 올라오므로 치명적이진 않지만, 방향 정확도는 다시 움직여야 올라감.
 - **후보 조치**: attach 전에 I2C 버스 복구(SCL 9 클럭), 응답 탐색 횟수·시간 늘리기, 실패 원인을 STATUS 로 보고.
+
+### [014] 쿼터니언(w,x,y,z) 발행 확인 — 해결 — 2026-11-15
+- `/imu` 349 msg / 3.5 s(≈100 Hz), 발행자 1, frame `bno085`. 예: w 0.4741, x −0.2921, y −0.6491, z −0.5183, |q| = 1.0000. 정지 시 4번째 자리만 변동.
+- **순서 주의**: ROS `geometry_msgs/Quaternion` 필드·`ros2 topic echo` 는 **x, y, z, w**. Isaac Sim Python API 는 **w, x, y, z**, OmniGraph `ROS2PublishImu` 입력은 IJKR(x,y,z,w). q 와 −q 는 같은 회전(Isaac 쪽은 w<0 로 나오기도 함).
+
+### [015] Isaac Sim 5.1 IMU 센서 작동 확인 (디지털 트윈) — 해결 — 2026-11-15
+- `isaac_sim/imu_twin/imu_twin.py`: 실물 `/imu` → 시뮬 물체 자세 → Isaac IMU 센서 → `/sim/imu`. `compare_imu.py` 로 비교.
+- 결과·겪은 문제는 `isaac_sim/README.md` 에 정리 (보드 0.22°, BHL 0.26°, `--no-real` 각속도 오차 ≤0.03 rad/s).
+- **URDF 반영 관련 발견**: BHL URDF 에 이미 `imu_2`(부품)·`imu`(프레임) 링크가 base 에서 (0.0617, 0, 0.68~0.685) m, 회전 없이 붙어 있음. 단 `imu` 링크 질량 1e-9 kg 은 Isaac Sim 관절 해석을 불안정하게 함 → 실제 BNO085/GY 모듈 질량(수 g)으로 바꾸거나 고정 관절 병합 필요. 실물 센서 장착 방향을 이 프레임(x 전방, z 위)에 맞추면 쿼터니언을 그대로 base 자세로 쓸 수 있음.
 
 <!-- 새 이슈 템플릿
 ### [00N] 제목 — 열림 — YYYY-MM-DD

@@ -8,7 +8,7 @@ SCPS Lab 휴머노이드(Berkeley Humanoid Lite 기반) **시뮬레이션 작업
 | 경로 | 하위 작업 | 상태 |
 |---|---|---|
 | [`imu/`](imu/README.md) | IMU(BNO08x) 실물 연동: Arduino Uno 경유 ROS 2 `/imu`, RViz 자세 확인, Isaac Sim 연동 준비 | 실물 동작 확인 |
-| [`isaac_sim/`](isaac_sim/README.md) | Isaac Sim 장면·센서·ROS 2 브리지 | 예정 |
+| [`isaac_sim/`](isaac_sim/README.md) | Isaac Sim 5.1 장면·센서·ROS 2 — `imu_twin`(실물 IMU ↔ 시뮬 IMU 트윈, 보드·BHL) | 실물 비교 검증 |
 | `docs/` | 저장소 공통 문서 | |
 
 저장소 루트가 colcon 워크스페이스다. ROS 패키지가 아닌 폴더에는 `COLCON_IGNORE` 를 둔다.
