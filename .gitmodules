@@ -1,0 +1,3 @@
+[submodule "imu/bno08x_ros2_driver"]
+	path = imu/bno08x_ros2_driver
+	url = https://github.com/SCPS-LAB-koreatechU/bno08x_ros2_driver.git

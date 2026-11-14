@@ -1,0 +1,15 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# arduino-cli 빌드 산출물
+*.hex
+*.elf
+build-*/
+# 기타
+.vscode/
+*.log

@@ -1,0 +1,24 @@
+bno08x_uno_bridge:
+  ros__parameters:
+    # 포트가 바뀌지 않도록 by-id 경로 사용 (현재 보드 serial 5573631323835181C121)
+    port: "/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_5573631323835181C121-if00"
+    baud: 115200
+    frame_id: "bno085"          # 업스트림 드라이버와 동일
+
+    publish:
+      imu:
+        enabled: true
+        rate: 100               # Hz, 115200 bps 기준 100 Hz 권장
+      magnetic_field:
+        enabled: true
+        rate: 50                # Hz
+
+    magnetic_field_in_tesla: true   # false 면 uT (업스트림과 같은 값)
+    angular_velocity_variance: 1.0e-5
+    linear_acceleration_variance: 1.0e-3
+    magnetic_field_variance: 1.0e-12
+    min_orientation_variance: 1.0e-4
+    data_timeout: 1.0
+    publish_tf: false                  # true 면 tf_parent_frame -> frame_id 자세 TF 발행 (view_imu.launch.py 가 켬)
+    tf_parent_frame: "imu_world"
+    auto_save_calibration_after: 5.0   # s, 방향 정확도 high 유지 시 센서 플래시에 보정 저장 (0=끔)

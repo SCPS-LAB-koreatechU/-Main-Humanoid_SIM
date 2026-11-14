@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- GY-BNO08X 브레이크아웃 시각화용 단순 모델. 원점 = 칩 중심, 축 = 센서 축(보드 실크 X/Y). -->
+<robot name="gy_bno08x">
+  <material name="pcb"><color rgba="0.05 0.25 0.6 1"/></material>
+  <material name="chip"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="xmark"><color rgba="0.9 0.1 0.1 1"/></material>
+  <material name="ymark"><color rgba="0.1 0.8 0.1 1"/></material>
+  <material name="pins"><color rgba="0.85 0.7 0.2 1"/></material>
+
+  <link name="bno085">
+    <visual>  <!-- PCB 약 26 x 20 x 1.6 mm (시각화 위해 3배 확대) -->
+      <origin xyz="0 0 -0.0024"/>
+      <geometry><box size="0.078 0.060 0.0048"/></geometry>
+      <material name="pcb"/>
+    </visual>
+    <visual>  <!-- BNO08x 칩 5.2 x 3.8 mm (x3) -->
+      <origin xyz="0 0 0.0015"/>
+      <geometry><box size="0.0156 0.0114 0.003"/></geometry>
+      <material name="chip"/>
+    </visual>
+    <visual>  <!-- +X 표시 -->
+      <origin xyz="0.030 0 0.001"/>
+      <geometry><box size="0.012 0.004 0.002"/></geometry>
+      <material name="xmark"/>
+    </visual>
+    <visual>  <!-- +Y 표시 -->
+      <origin xyz="0 0.022 0.001"/>
+      <geometry><box size="0.004 0.010 0.002"/></geometry>
+      <material name="ymark"/>
+    </visual>
+    <visual>  <!-- 핀 헤더 쪽 (-X 가장자리) -->
+      <origin xyz="-0.034 0 -0.006"/>
+      <geometry><box size="0.006 0.050 0.008"/></geometry>
+      <material name="pins"/>
+    </visual>
+  </link>
+</robot>
