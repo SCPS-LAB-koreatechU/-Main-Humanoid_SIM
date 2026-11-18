@@ -1,0 +1,6 @@
+src/bhl_mjlab/robots/bhl/meshes/
+data/
+logs/
+wandb/
+__pycache__/
+*.egg-info/

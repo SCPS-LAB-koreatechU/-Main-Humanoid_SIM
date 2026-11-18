@@ -1,0 +1,185 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "W_YAW_visual" (
+        prepend references = @./geometries.usd@</Geometries/W_YAW_visual>
+    )
+    {
+        over "W_YAW_visual"
+        {
+            custom string urdf:name = "W_YAW_visual"
+        }
+    }
+
+    def Xform "W_PITCH_visual" (
+        prepend references = @./geometries.usd@</Geometries/W_PITCH_visual>
+    )
+    {
+        over "W_PITCH_visual"
+        {
+            custom string urdf:name = "W_PITCH_visual"
+        }
+    }
+
+    def Xform "W_ROLL_visual" (
+        prepend references = @./geometries.usd@</Geometries/W_ROLL_visual>
+    )
+    {
+        over "W_ROLL_visual"
+        {
+            custom string urdf:name = "W_ROLL_visual"
+        }
+    }
+
+    def Xform "W_FIXED_visual" (
+        prepend references = @./geometries.usd@</Geometries/W_FIXED_visual>
+    )
+    {
+        over "W_FIXED_visual"
+        {
+            custom string urdf:name = "W_FIXED_visual"
+        }
+    }
+
+    def Xform "base_link_visual" (
+        prepend references = @./geometries.usd@</Geometries/base_link_visual>
+    )
+    {
+        over "base_link_visual"
+        {
+            custom string urdf:name = "base_link_visual"
+        }
+    }
+
+    def Xform "PEL19_L_J1_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_J1_visual>
+    )
+    {
+        over "PEL19_L_J1_visual"
+        {
+            custom string urdf:name = "PEL19_L_J1_visual"
+        }
+    }
+
+    def Xform "PEL19_L_J2_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_J2_visual>
+    )
+    {
+        over "PEL19_L_J2_visual"
+        {
+            custom string urdf:name = "PEL19_L_J2_visual"
+        }
+    }
+
+    def Xform "PEL19_L_J3_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_J3_visual>
+    )
+    {
+        over "PEL19_L_J3_visual"
+        {
+            custom string urdf:name = "PEL19_L_J3_visual"
+        }
+    }
+
+    def Xform "PEL19_L_knee_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_knee_visual>
+    )
+    {
+        over "PEL19_L_knee_visual"
+        {
+            custom string urdf:name = "PEL19_L_knee_visual"
+        }
+    }
+
+    def Xform "PEL19_L_ankle_pitch_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_ankle_pitch_visual>
+    )
+    {
+        over "PEL19_L_ankle_pitch_visual"
+        {
+            custom string urdf:name = "PEL19_L_ankle_pitch_visual"
+        }
+    }
+
+    def Xform "PEL19_L_ankle_roll_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_L_ankle_roll_visual>
+    )
+    {
+        over "PEL19_L_ankle_roll_visual"
+        {
+            custom string urdf:name = "PEL19_L_ankle_roll_visual"
+        }
+    }
+
+    def Xform "PEL19_R_J1_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_J1_visual>
+    )
+    {
+        over "PEL19_R_J1_visual"
+        {
+            custom string urdf:name = "PEL19_R_J1_visual"
+        }
+    }
+
+    def Xform "PEL19_R_J2_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_J2_visual>
+    )
+    {
+        over "PEL19_R_J2_visual"
+        {
+            custom string urdf:name = "PEL19_R_J2_visual"
+        }
+    }
+
+    def Xform "PEL19_R_J3_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_J3_visual>
+    )
+    {
+        over "PEL19_R_J3_visual"
+        {
+            custom string urdf:name = "PEL19_R_J3_visual"
+        }
+    }
+
+    def Xform "PEL19_R_knee_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_knee_visual>
+    )
+    {
+        over "PEL19_R_knee_visual"
+        {
+            custom string urdf:name = "PEL19_R_knee_visual"
+        }
+    }
+
+    def Xform "PEL19_R_ankle_pitch_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_ankle_pitch_visual>
+    )
+    {
+        over "PEL19_R_ankle_pitch_visual"
+        {
+            custom string urdf:name = "PEL19_R_ankle_pitch_visual"
+        }
+    }
+
+    def Xform "PEL19_R_ankle_roll_visual" (
+        prepend references = @./geometries.usd@</Geometries/PEL19_R_ankle_roll_visual>
+    )
+    {
+        over "PEL19_R_ankle_roll_visual"
+        {
+            custom string urdf:name = "PEL19_R_ankle_roll_visual"
+        }
+    }
+}
+

@@ -1,0 +1,315 @@
+{
+  "status": "XML_TREE_MASS_MESH_REFERENCE_CHECKS_PASS",
+  "source_blend_sha256": "145a2f718f5b698d015cafe8275451accea9a22bb4c115444246ddea71f14f54",
+  "links": 38,
+  "joints": 37,
+  "active_motors": 15,
+  "loop_constraints": 6,
+  "mesh_assets": 2457,
+  "total_mass_kg": 111.99174828977002,
+  "payload_kg": 20,
+  "max_source_pose_loop_residual_mm": 0.005735899027581447,
+  "source_pose_loop_checks": [
+    {
+      "pose": "neutral",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "neutral",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "neutral",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 1.1123893155135927e-13
+    },
+    {
+      "pose": "neutral",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "neutral",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "neutral",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 1.1123893155135927e-13
+    },
+    {
+      "pose": "knee30",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 1.2140874010228612e-05
+    },
+    {
+      "pose": "knee30",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 8.093453293746234e-05
+    },
+    {
+      "pose": "knee30",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 6.185034860279064e-05
+    },
+    {
+      "pose": "knee30",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 1.2140874010228612e-05
+    },
+    {
+      "pose": "knee30",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 8.093398635958081e-05
+    },
+    {
+      "pose": "knee30",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 6.185083306520131e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 2.6878786032003767e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 2.1440786709946538e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 8.314274728760878e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 2.6878786032003767e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 2.1440675590296734e-05
+    },
+    {
+      "pose": "knee60",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 8.314203821006972e-05
+    },
+    {
+      "pose": "knee90",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 4.137414646459321e-05
+    },
+    {
+      "pose": "knee90",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 9.746140975520192e-06
+    },
+    {
+      "pose": "knee90",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 6.400094969610192e-05
+    },
+    {
+      "pose": "knee90",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 4.137414646459321e-05
+    },
+    {
+      "pose": "knee90",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 9.746138637074825e-06
+    },
+    {
+      "pose": "knee90",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 6.40009433806436e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 4.536114838428543e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 2.5215843129543136e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 6.53139479919364e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 4.536114838428543e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 2.5215028796406427e-05
+    },
+    {
+      "pose": "knee120",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 6.531442907974984e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 5.092672592157109e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 2.569021342650445e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 6.358254934767298e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 5.092672592157109e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 2.5690115055755528e-05
+    },
+    {
+      "pose": "knee150",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 6.358259608563132e-05
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 0.00563457839552444
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 0.004107858871448688
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 0.00368772485186219
+    },
+    {
+      "pose": "ankleP25",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 0.004169138142696385
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 0.005735899027581447
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 0.004097368610280793
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 0.003744639445261084
+    },
+    {
+      "pose": "ankleN25",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 0.0041523284073030735
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 0.0035033490311890307
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 0.0023594957222275712
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 0.002084780713275751
+    },
+    {
+      "pose": "ankleR15",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 0.002615305557408901
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "L_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "L_ankle_A_distal_ball",
+      "residual_mm": 0.0033154836420133944
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "L_ankle_B_distal_ball",
+      "residual_mm": 0.0026661021409174024
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "R_knee_distal_pin",
+      "residual_mm": 0.0
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "R_ankle_A_distal_ball",
+      "residual_mm": 0.0022539087553655485
+    },
+    {
+      "pose": "ankleNR15",
+      "loop": "R_ankle_B_distal_ball",
+      "residual_mm": 0.002395244820951576
+    }
+  ],
+  "scope": "Asset/tree/inertia and source sampled loop geometry checks only. URDF cannot encode6loop closures; target simulator must reconstruct them. USD/self-contact runtime, dynamics and walking are not passed."
+}

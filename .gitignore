@@ -13,3 +13,10 @@ build-*/
 # 기타
 .vscode/
 *.log
+# PANDORA S1 원본 메시 (471 MB, 원본 zip 에서 풀어 쓸 것)
+robots/pandora_s1/source/meshes/
+# motion_tracking: 생성물·대용량 (재생성 가능)
+motion_tracking/src/bhl_mjlab/robots/bhl/meshes/
+motion_tracking/data/*.mp4
+motion_tracking/data/*.png
+motion_tracking/logs/

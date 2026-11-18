@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="pandora_s1_train">
+  <link name="PEL19_L_J1">
+    <inertial>
+      <origin xyz="-0.0117269552056 0.0964710935271 -0.00475644394089" rpy="0 0 0" />
+      <mass value="4.688625326464585" />
+      <inertia ixx="0.045812114124634484" ixy="-0.003015522279934341" ixz="0.0002772525943725583" iyy="0.01042910591618774" iyz="0.002023261668613164" izz="0.046827699840884786" />
+    </inertial>
+    <visual name="PEL19_L_J1_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_J1.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_L_J1_box">
+      <origin xyz="-0.000249995 0.08636397 -0.010000005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16850001 0.28867208 0.16799999" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_L_J2">
+    <inertial>
+      <origin xyz="0.00377954789696 -0.0519429562543 -0.0772460193009" rpy="0 0 0" />
+      <mass value="5.116572788459187" />
+      <inertia ixx="0.03684589914922296" ixy="1.6438542808988927e-05" ixz="-0.0011234260215411854" iyy="0.032829895831724645" iyz="-0.010345066503249558" izz="0.01697918119032621" />
+    </inertial>
+    <visual name="PEL19_L_J2_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_J2.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_L_J2_box">
+      <origin xyz="0.01125 -0.073999995 -0.065625005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1905 0.18000001 0.24725001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_L_J3">
+    <inertial>
+      <origin xyz="0.0164999821 -0.0276575235 -0.125063271" rpy="0 0 0" />
+      <mass value="8.65649835" />
+      <inertia ixx="0.0750778158" ixy="0.000894027164" ixz="0.000188234438" iyy="0.0787152373" iyz="-0.0023627863" izz="0.0294237229" />
+    </inertial>
+    <visual name="PEL19_L_J3_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_J3.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_L_J3_box">
+      <origin xyz="0.005953195 -0.028999995 -0.16667373" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16449361 0.19399999 0.36534746" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_L_ankle_pitch">
+    <inertial>
+      <origin xyz="1.28289973089e-09 1.05481087753e-09 -5.67199458512e-08" rpy="0 0 0" />
+      <mass value="0.5374992770204797" />
+      <inertia ixx="0.00018500600107174784" ixy="8.212107744261804e-11" ixz="-2.6384979719572304e-11" iyy="0.00034030904992026064" iyz="4.6183694242561796e-12" izz="0.0004369926572069032" />
+    </inertial>
+    <visual name="PEL19_L_ankle_pitch_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_ankle_pitch.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="PEL19_L_ankle_roll">
+    <inertial>
+      <origin xyz="9.17913960397e-08 0.020685428669 -0.0561418309662" rpy="0 0 0" />
+      <mass value="1.65945302988923" />
+      <inertia ixx="0.008065719092662321" ixy="-8.090762524023841e-09" ixz="3.184689824650269e-09" iyy="0.0047339651289489415" iyz="-0.00041137600964133496" izz="0.011048988279460678" />
+    </inertial>
+    <visual name="PEL19_L_ankle_roll_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_ankle_roll.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_L_ankle_roll_box">
+      <origin xyz="0 -0.034985505 -0.02499998" rpy="0 0 0" />
+      <geometry>
+        <box size="0.132 0.27997101 0.102" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_L_knee">
+    <inertial>
+      <origin xyz="0.00165536324 0.0065445817 -0.174236103" rpy="0 0 0" />
+      <mass value="10.6074069" />
+      <inertia ixx="0.172610097" ixy="0.00246288006" ixz="-0.00111997972" iyy="0.183380882" iyz="0.0145635491" izz="0.0360438877" />
+    </inertial>
+    <visual name="PEL19_L_knee_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_L_knee.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_L_knee_box">
+      <origin xyz="0.003375 -0.002718725 -0.1930466" rpy="0 0 0" />
+      <geometry>
+        <box size="0.17875 0.14243741 0.5399068" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_R_J1">
+    <inertial>
+      <origin xyz="0.0117269552021 0.0964710935206 -0.0047564447446" rpy="0 0 0" />
+      <mass value="4.688625326770451" />
+      <inertia ixx="0.04581211409651139" ixy="0.0030155222788157375" ixz="-0.00027725277619368823" iyy="0.010429105880938651" iyz="0.002033523006636353" izz="0.046827699849550916" />
+    </inertial>
+    <visual name="PEL19_R_J1_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_J1.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_R_J1_box">
+      <origin xyz="0.000249995 0.08636397 -0.010000005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16850001 0.28867208 0.16799999" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_R_J2">
+    <inertial>
+      <origin xyz="-0.00377949733482 -0.0519429689204 -0.0772459985313" rpy="0 0 0" />
+      <mass value="5.116570738721571" />
+      <inertia ixx="0.03684588263240881" ixy="-1.6460605833888524e-05" ixz="0.0011135394098995433" iyy="0.03282988204258533" iyz="-0.010345069863964586" izz="0.016979169751566773" />
+    </inertial>
+    <visual name="PEL19_R_J2_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_J2.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_R_J2_box">
+      <origin xyz="-0.01125 -0.073999995 -0.065625005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1905 0.18000001 0.24725001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_R_J3">
+    <inertial>
+      <origin xyz="-0.0165032901 -0.0276570407 -0.125058758" rpy="0 0 0" />
+      <mass value="8.65611543" />
+      <inertia ixx="0.0750752792" ixy="-0.000892012696" ixz="-0.000191146048" iyy="0.0787088475" iyz="-0.0023652383" izz="0.0294233006" />
+    </inertial>
+    <visual name="PEL19_R_J3_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_J3.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_R_J3_box">
+      <origin xyz="-0.0059537 -0.028999995 -0.16667373" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1644926 0.19399999 0.36534746" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_R_ankle_pitch">
+    <inertial>
+      <origin xyz="-8.82835080041e-09 1.05346646337e-09 -5.67431072129e-08" rpy="0 0 0" />
+      <mass value="0.5374992758885184" />
+      <inertia ixx="0.00018500600059010886" ixy="8.257354526579458e-11" ixz="-2.6997868770145017e-11" iyy="0.00034030905009453525" iyz="4.646027929235806e-12" izz="0.000436992656897254" />
+    </inertial>
+    <visual name="PEL19_R_ankle_pitch_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_ankle_pitch.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="PEL19_R_ankle_roll">
+    <inertial>
+      <origin xyz="4.63326864236e-08 0.0206855278829 -0.0561418143575" rpy="0 0 0" />
+      <mass value="1.6594559897631578" />
+      <inertia ixx="0.008065727330971866" ixy="-4.185007978852893e-09" ixz="-1.425884237358251e-09" iyy="0.004733981795045206" iyz="-0.00041137776193332014" izz="0.011049011460626562" />
+    </inertial>
+    <visual name="PEL19_R_ankle_roll_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_ankle_roll.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_R_ankle_roll_box">
+      <origin xyz="0 -0.034985505 -0.02499998" rpy="0 0 0" />
+      <geometry>
+        <box size="0.132 0.27997101 0.102" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="PEL19_R_knee">
+    <inertial>
+      <origin xyz="-0.00165533053 0.00654463994 -0.174236206" rpy="0 0 0" />
+      <mass value="10.6074073" />
+      <inertia ixx="0.172610099" ixy="-0.00246291051" ixz="0.00112012677" iyy="0.183380884" iyz="0.0145635726" izz="0.0360439027" />
+    </inertial>
+    <visual name="PEL19_R_knee_visual">
+      <geometry>
+        <mesh filename="meshes/PEL19_R_knee.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="PEL19_R_knee_box">
+      <origin xyz="-0.003375 -0.00271872 -0.1930466" rpy="0 0 0" />
+      <geometry>
+        <box size="0.17875 0.14243742 0.5399068" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-6.82386428546e-07 -0.113183138449 0.0971156015285" rpy="0 0 0" />
+      <mass value="11.473246259482737" />
+      <inertia ixx="0.05103743274365449" ixy="3.031970903414497e-07" ixz="3.929203482199463e-07" iyy="0.2865115339697717" iyz="0.0033364381674181095" izz="0.2765457158819289" />
+    </inertial>
+    <visual name="base_link_visual">
+      <geometry>
+        <mesh filename="meshes/base_link.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="base_link_box">
+      <origin xyz="0 -0.09351269 0.095499995" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4668002 0.22901442 0.22300001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="W_FIXED">
+    <inertial>
+      <origin xyz="3.4381721097e-08 -0.123806071696 0.369901072291" rpy="0 0 0" />
+      <mass value="6.093869709098792" />
+      <inertia ixx="0.18315855272196765" ixy="-2.4425935110136186e-08" ixz="2.628239110582643e-08" iyy="0.060173779465126635" iyz="0.02460942120982676" izz="0.14742555674743002" />
+    </inertial>
+    <visual name="W_FIXED_visual">
+      <geometry>
+        <mesh filename="meshes/W_FIXED.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="W_FIXED_box">
+      <origin xyz="0 -0.05595005 0.35600002" rpy="0 0 0" />
+      <geometry>
+        <box size="0.208 0.42990012 0.33400004" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="W_PITCH">
+    <inertial>
+      <origin xyz="0.00749036604916 -1.11733097855e-06 0.0183362088994" rpy="0 0 0" />
+      <mass value="5.419610623805692" />
+      <inertia ixx="0.015642858717235402" ixy="2.1938304864556223e-07" ixz="0.0013207747420591145" iyy="0.023959251050655765" iyz="2.8567239303894095e-07" izz="0.020925084920573354" />
+    </inertial>
+    <visual name="W_PITCH_visual">
+      <geometry>
+        <mesh filename="meshes/W_PITCH.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="W_PITCH_box">
+      <origin xyz="0.01025 0 0.011499975" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1645 0.152 0.15100001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="W_ROLL">
+    <inertial>
+      <origin xyz="0.0725750085913 -0.00494379757662 -0.00327069271304" rpy="0 0 0" />
+      <mass value="5.308677417560555" />
+      <inertia ixx="0.041531066635013526" ixy="-0.0022959191608163997" ixz="-0.00029318226223192694" iyy="0.03957389304798503" iyz="0.00042919181635799205" izz="0.0721344263687602" />
+    </inertial>
+    <visual name="W_ROLL_visual">
+      <geometry>
+        <mesh filename="meshes/W_ROLL.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="W_ROLL_box">
+      <origin xyz="0.03605005 0.0005 -0.006000005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.2907001 0.309 0.16000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="W_YAW">
+    <inertial>
+      <origin xyz="9.40768656778e-12 8.67435619861e-10 -0.00303036763708" rpy="0 0 0" />
+      <mass value="1.1646144343801461" />
+      <inertia ixx="0.0008686652860540377" ixy="1.9648228276124344e-12" ixz="-3.0197657445875773e-12" iyy="0.0008686660804291539" iyz="2.560383326329409e-13" izz="0.0010172157983653132" />
+    </inertial>
+    <visual name="W_YAW_visual">
+      <geometry>
+        <mesh filename="meshes/W_YAW.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+    <collision name="W_YAW_box">
+      <origin xyz="2.174e-05 0 -0.00650005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.10995652 0.10997826 0.05700002" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="PEL19_L_J1_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="PEL19_L_J1" />
+    <origin xyz="0.125 -0.110000006855 0.070000000298" rpy="0 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1.7453292519943295" upper="2.2689280275926285" effort="100" velocity="12.56637061435917" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_L_J2_joint" type="revolute">
+    <parent link="PEL19_L_J1" />
+    <child link="PEL19_L_J2" />
+    <origin xyz="0 0.162000000477 -0.00999999791384" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.7853981633974483" upper="0.7853981633974483" effort="40" velocity="20.943951023931955" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_L_J3_joint" type="revolute">
+    <parent link="PEL19_L_J2" />
+    <child link="PEL19_L_J3" />
+    <origin xyz="0 -0.0799999982119 -0.165000006557" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.0471975511965976" upper="1.0471975511965976" effort="40" velocity="20.943951023931955" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_L_ankle_pitch_joint" type="revolute">
+    <parent link="PEL19_L_knee" />
+    <child link="PEL19_L_ankle_pitch" />
+    <origin xyz="0 0 -0.430000007153" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="94.5455" velocity="17.7218" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_L_ankle_roll_joint" type="revolute">
+    <parent link="PEL19_L_ankle_pitch" />
+    <child link="PEL19_L_ankle_roll" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.2617993877991494" upper="0.2617993877991494" effort="104.727" velocity="15.9989" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_L_knee_joint" type="revolute">
+    <parent link="PEL19_L_J3" />
+    <child link="PEL19_L_knee" />
+    <origin xyz="0 3.72529029846e-09 -0.305000022054" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.0" upper="2.6179938779914944" effort="100" velocity="12.566" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_J1_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="PEL19_R_J1" />
+    <origin xyz="-0.125 -0.110000006855 0.070000000298" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.7453292519943295" upper="2.2689280275926285" effort="100" velocity="12.56637061435917" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_J2_joint" type="revolute">
+    <parent link="PEL19_R_J1" />
+    <child link="PEL19_R_J2" />
+    <origin xyz="0 0.162000000477 -0.00999999791384" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-0.7853981633974483" upper="0.7853981633974483" effort="40" velocity="20.943951023931955" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_J3_joint" type="revolute">
+    <parent link="PEL19_R_J2" />
+    <child link="PEL19_R_J3" />
+    <origin xyz="0 -0.0799999982119 -0.165000006557" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.0471975511965976" upper="1.0471975511965976" effort="40" velocity="20.943951023931955" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_ankle_pitch_joint" type="revolute">
+    <parent link="PEL19_R_knee" />
+    <child link="PEL19_R_ankle_pitch" />
+    <origin xyz="0 0 -0.430000007153" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.4363323129985824" upper="0.4363323129985824" effort="94.5455" velocity="17.7218" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_ankle_roll_joint" type="revolute">
+    <parent link="PEL19_R_ankle_pitch" />
+    <child link="PEL19_R_ankle_roll" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.2617993877991494" upper="0.2617993877991494" effort="104.727" velocity="15.9989" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="PEL19_R_knee_joint" type="revolute">
+    <parent link="PEL19_R_J3" />
+    <child link="PEL19_R_knee" />
+    <origin xyz="0 3.72529029846e-09 -0.305000022054" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.0" upper="2.6179938779914944" effort="100" velocity="12.566" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="W_FIXED_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="W_FIXED" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <joint name="W_PITCH_joint" type="revolute">
+    <parent link="W_ROLL" />
+    <child link="W_PITCH" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.5235987755982988" upper="0.5235987755982988" effort="100" velocity="12.56637061435917" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="W_ROLL_joint" type="revolute">
+    <parent link="W_FIXED" />
+    <child link="W_ROLL" />
+    <origin xyz="0 -0.0280000008643 0.427000015974" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.3089969389957472" upper="1.3089969389957472" effort="100" velocity="12.56637061435917" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="W_YAW_joint" type="revolute">
+    <parent link="W_PITCH" />
+    <child link="W_YAW" />
+    <origin xyz="0 0 0.0930000245571" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.7853981633974483" upper="0.7853981633974483" effort="40" velocity="20.943951023931955" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <link name="upper_payload_20kg">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="20.0" />
+      <inertia ixx="0.4706666666666667" ixy="0.0" ixz="0.0" iyy="0.5126666666666667" iyz="0.0" izz="0.15" />
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.24 0.18 0.5" />
+      </geometry>
+      <material name="unconfirmed_payload">
+        <color rgba=".35 .50 .60 .25" />
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.24 0.18 0.5" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="upper_payload_mount" type="fixed">
+    <parent link="W_YAW" />
+    <child link="upper_payload_20kg" />
+    <origin xyz="0 8.6426734866e-10 0.256999959469" rpy="0 0 0" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.005" />
+      <inertia ixx="3.33e-07" ixy="0" ixz="0" iyy="3.33e-07" iyz="0" izz="3.33e-07" />
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0 -0.09 0.10" rpy="0 0 -1.57079633" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+  </joint>
+</robot>
