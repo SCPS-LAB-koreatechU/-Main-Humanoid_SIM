@@ -189,6 +189,26 @@ systemctl --user stop mjlab-take2_stand_v1                      # 중지
 - `/tmp/gpu0.lock` 으로 이 스크립트끼리는 줄을 서서 순서대로 돈다. 다른 프로그램이 GPU 메모리를 6 GB 넘게 남겨 두지 않으면 시작하지 않는다(`MIN_FREE_MB` 로 조정).
 - 학습 결과는 `~/mjlab/logs/rsl_rl/bhl_tracking/` 에 남는다. 이 저장소는 코드·작은 데이터(csv/json/npz)만 관리하고, mp4·로그·메시는 `.gitignore` 로 제외한다.
 
+## 연구실 A100 서버(lab64)에서 학습 (2026-11-18)
+
+접속 정보는 연구실 서버 가이드 PDF 를 본다(비밀번호를 저장소에 적지 않는다). 공용 계정 `miruware` 를 여러 사람이 함께 쓴다.
+
+- 위치: `/mnt/disks/ssd3/chanwoo/` (`src/mjlab` 5e3b2e6, `src/humanoid_sim`, `runs/` 로그, `cache/`)
+- `source /mnt/disks/ssd3/chanwoo/env.sh` 는 uv·Python·torch·warp 캐시를 모두 이 폴더 안으로 돌린다. 공용 홈과 시스템은 건드리지 않는다.
+- GitHub 인증을 공용 계정에 남기지 않도록, 코드는 이 PC 에서 rsync 로 보낸다.
+  ```bash
+  rsync -az --exclude='robots/pandora_s1/source/meshes/' --exclude='motion_tracking/logs/' --exclude='*.mp4' \
+      --exclude='__pycache__/' ~/humanoid_sim lab64:/mnt/disks/ssd3/chanwoo/src/
+  ```
+- 학습 (서버에서):
+  ```bash
+  cd /mnt/disks/ssd3/chanwoo/src/humanoid_sim/motion_tracking
+  DRY_RUN=1 tools/train_server.sh 4 <run> data/<motion>.npz   # GPU 비었는지만 확인
+  tools/train_server.sh 4 <run> data/<motion>.npz              # tmux "chanwoo-<run>" 으로 시작
+  ```
+  다른 사람 프로세스가 있는 GPU 에서는 시작하지 않는다. 2026-11-18 기준 GPU 0(LLM 서버 상주)과 1–3(다른 사람 학습)은 사용 중이고, 4·5 가 비어 있었다.
+- 하지 않는 것: 다른 사람의 tmux 세션이나 프로세스 건드리기, BMC 재부팅·전원 조작, ssd1(lab62, 97% 참)에 쓰기.
+
 ## 알려진 한계
 
 - 레퍼런스 품질: take2 처음 15 s 는 베이스가 25–38 cm 떠 있음(삼각측량 초반 오류) → 16 s 부터 사용.
