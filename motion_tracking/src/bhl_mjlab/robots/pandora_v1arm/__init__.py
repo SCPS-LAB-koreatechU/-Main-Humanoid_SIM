@@ -14,6 +14,8 @@ The BHL torso body is renamed "upper_torso". Arm actuators = real tuned v1arm
 gains; legs / waist = PANDORA motors. wrist=False keeps the wrists rigid.
 """
 
+from pathlib import Path
+
 import mujoco
 import numpy as np
 
@@ -75,6 +77,12 @@ _V1_VISUAL_BODIES = {"base": TORSO} | {
   for j in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow_pitch")}
 
 
+# torso mesh without the two hip motor housings of the old BHL legs
+# (~/humanoid_sim/pandora_s1/build_torso_visual.py)
+TORSO_MESH = Path(__file__).parent / "meshes" / "torso_visual_nohip.stl"
+UPPER_RGBA = [0.55, 0.58, 0.56, 1.0]   # v1arm colour, made opaque (source alpha 0.64-0.77)
+
+
 def _use_v1arm_visuals(spec: mujoco.MjSpec) -> None:
   v1 = mujoco.MjSpec.from_file(str(V1ARM_XML))
   mdir = V1ARM_XML.parent / "meshes"
@@ -87,10 +95,11 @@ def _use_v1arm_visuals(spec: mujoco.MjSpec) -> None:
       if g.type != mujoco.mjtGeom.mjGEOM_MESH or g.contype or g.conaffinity:
         continue
       vm = v1.mesh(g.meshname); name = f"v1vis_{g.meshname}"
+      f = TORSO_MESH if src == "base" and TORSO_MESH.exists() else mdir / vm.file
       if spec.mesh(name) is None:
-        spec.add_mesh(name=name, file=str(mdir / vm.file), scale=list(vm.scale))
+        spec.add_mesh(name=name, file=str(f), scale=list(vm.scale))
       body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, pos=list(g.pos), quat=list(g.quat),
-                    contype=0, conaffinity=0, group=1, density=0, rgba=list(g.rgba))
+                    contype=0, conaffinity=0, group=1, density=0, rgba=UPPER_RGBA)
 
 
 HOME = EntityCfg.InitialStateCfg(

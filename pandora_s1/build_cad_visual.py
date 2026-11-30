@@ -22,6 +22,8 @@ U = Path('/home/scps-ubuntu1/Downloads/URDF_1/URDF')
 OUT = Path(__file__).resolve().parents[1] / 'motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad'
 KEEP = float(sys.argv[1]) if len(sys.argv) > 1 else 0.25
 FLOOR = int(sys.argv[2]) if len(sys.argv) > 2 else 300
+# pelvis and waist sit at camera height and have the big round motor covers: keep more detail
+KEEP_LINK = {'base_link': 0.6, 'PEL19_L_J1': 0.6, 'PEL19_R_J1': 0.6, 'W_FIXED': 0.6, 'W_ROLL': 0.6, 'W_PITCH': 0.6, 'W_YAW': 0.6}
 
 
 def load_obj(p):
@@ -44,12 +46,12 @@ def weld(V, F, tol=1e-5):
     return V[first], F
 
 
-def decimate(V, F):
+def decimate(V, F, keep=KEEP):
     V, F = weld(V, F)
     if len(F) <= FLOOR:
         return V, F
     V2, F2 = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int32),
-                                          target_count=max(FLOOR, int(len(F) * KEEP)))
+                                          target_count=max(FLOOR, int(len(F) * keep)))
     return (V2, F2) if len(F2) else (V, F)
 
 
@@ -75,7 +77,7 @@ def main():
             rpy = np.array((o.get('rpy', '0 0 0') if o is not None else '0 0 0').split(), float)
             V, F = load_obj(U / mesh.get('filename')); n0 += len(F)
             V = Rot.from_euler('xyz', rpy).apply(V * np.array((mesh.get('scale') or '1 1 1').split(), float)) + xyz
-            V, F = decimate(V, F)
+            V, F = decimate(V, F, KEEP_LINK.get(L.get('name'), KEEP))
             if len(F):
                 Vs.append(V); Fs.append(F + off); off += len(V)
         if not Vs:
