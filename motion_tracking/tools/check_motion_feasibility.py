@@ -31,17 +31,18 @@ def main() -> int:
   ap.add_argument("--max-lean", type=float, default=25.0, help="deg, base pitch/roll")
   ap.add_argument("--max-sole-tilt", type=float, default=15.0, help="deg")
   ap.add_argument("--contact-tol", type=float, default=0.01, help="m")
+  ap.add_argument("--model", type=Path, default=None, help="MJCF (default bhl.xml)")
   ap.add_argument("--window", type=float, default=2.0, help="s per table row")
   a = ap.parse_args()
 
-  m = mujoco.MjModel.from_xml_path(str(BHL_XML))
+  m = mujoco.MjModel.from_xml_path(str(a.model or BHL_XML))
   d = mujoco.MjData(m)
   mot = np.load(a.motion)
   fps = float(mot["fps"][0])
   base_p, base_q = mot["body_pos_w"][:, 0], mot["body_quat_w"][:, 0]
   q = mot["joint_pos"]
   T = len(q)
-  assert q.shape[1] == m.nq - 7, "joint count mismatch with bhl.xml"
+  assert q.shape[1] == m.nq - 7, "joint count mismatch with the model"
 
   feet = [m.geom(n).id for n in FEET]
   knees = [m.joint(n).id for n in KNEES]

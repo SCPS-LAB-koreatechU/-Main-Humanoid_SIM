@@ -3,6 +3,7 @@
 #
 #   tools/train_bg.sh <run-name> <motion.npz> [extra mjlab train args...]
 #   tools/train_bg.sh --resume <run-dir-name> <motion.npz> [extra args...]
+#   TASK=Mjlab-Imitation-Upper-BHL-AMP ITERS=6000 tools/train_bg.sh ...  (other task)
 #
 # - systemd --user unit "mjlab-<run-name>": survives closing the terminal / Claude session
 #   (not a reboot; resume from the last model_N.pt with --resume).
@@ -15,6 +16,7 @@ set -euo pipefail
 MJLAB=${MJLAB:-$HOME/mjlab}
 NUM_ENVS=${NUM_ENVS:-4096}
 ITERS=${ITERS:-10000}
+TASK=${TASK:-Mjlab-Tracking-Flat-BHL}
 MIN_FREE_MB=${MIN_FREE_MB:-6000}
 LOGDIR="$(cd "$(dirname "$0")/.." && pwd)/logs"
 
@@ -42,7 +44,7 @@ systemd-run --user --unit="$unit" --collect \
   --working-directory="$MJLAB" \
   -p StandardOutput="append:$LOGDIR/$name.log" -p StandardError="append:$LOGDIR/$name.log" \
   flock /tmp/gpu0.lock \
-  "$HOME/.local/bin/uv" run train Mjlab-Tracking-Flat-BHL \
+  "$HOME/.local/bin/uv" run train "$TASK" \
     --env.commands.motion.motion-file "$motion" \
     --env.scene.num-envs "$NUM_ENVS" --agent.max-iterations "$ITERS" \
     --agent.logger tensorboard --agent.run-name "$name" "${resume[@]}" "$@"

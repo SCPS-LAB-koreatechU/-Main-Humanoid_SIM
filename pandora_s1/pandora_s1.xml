@@ -1,0 +1,191 @@
+<mujoco model="PANDORA_S1_FULL_MECHANISM_20KG">
+  <compiler angle="radian"/>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="-6.82386e-07 -0.113183 0.0971156" quat="0.421086 0.568056 0.421086 0.568054" mass="11.4732" diaginertia="0.287525 0.275532 0.0510374"/>
+      <joint name="root" type="free"/>
+      <geom name="pelvis_collision" size="0.2 0.11 0.1" pos="0 -0.09 0.1" type="box"/>
+      <body name="PEL19_L_J1" pos="0.125 -0.11 0.07">
+        <inertial pos="-0.011727 0.0964711 -0.00475644" quat="0.563082 0.494131 -0.477642 0.458945" mass="4.68863" diaginertia="0.0469534 0.0460547 0.0100608"/>
+        <joint name="PEL19_L_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="-1 0 0"/>
+        <body name="PEL19_L_J2" pos="0 0.162 -0.01">
+          <inertial pos="0.00377955 -0.051943 -0.077246" quat="0.810373 -0.177324 0.142794 0.539872" mass="5.11657" diaginertia="0.0381445 0.0366779 0.0118326"/>
+          <joint name="PEL19_L_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
+          <body name="PEL19_L_J3" pos="0 -0.08 -0.165">
+            <inertial pos="0.00389312 -0.0246102 -0.12274" quat="0.9832 -0.0295088 0.00374537 -0.18009" mass="6.95651" diaginertia="0.0708401 0.0692165 0.0222744"/>
+            <joint name="PEL19_L_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
+            <geom name="L_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule"/>
+            <body name="PEL19_L_crank" pos="0.01 -0.035 -0.135">
+              <inertial pos="0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 0.162556 0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
+              <joint name="PEL19_L_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
+              <body name="PEL19_L_link" pos="0.0715 -0.0215176 0.0429068">
+                <inertial pos="-3.80115e-07 0.0175 -0.085" quat="0.994851 0.101348 -1.39192e-09 1.15932e-09" mass="0.367415" diaginertia="0.00157013 0.00154042 3.58367e-05"/>
+                <joint name="PEL19_L_link_joint" range="-3.14159 3.14159" axis="1 0 0"/>
+              </body>
+            </body>
+            <body name="PEL19_L_knee" pos="0 3.72529e-09 -0.305">
+              <inertial pos="0.00620518 -0.00590482 -0.141232" quat="0.761883 0.0193911 0.0217853 0.647058" mass="7.00414" diaginertia="0.109526 0.106204 0.0149428"/>
+              <joint name="PEL19_L_knee_joint" range="0 2.61799" axis="1 0 0"/>
+              <geom name="L_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule"/>
+              <body name="PEL19_L_ankle_drive_A" pos="-0.072 0 -0.125">
+                <inertial pos="0.0214028 0.0125502 0.000276999" quat="0.347833 0.625978 -0.336299 0.611611" mass="1.11083" diaginertia="0.00124509 0.0012121 0.000479293"/>
+                <joint name="PEL19_L_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <body name="PEL19_L_ankle_rod_A_spherical_dummy0" pos="-3.72529e-09 0.0550022 -1.51396e-05">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_L_ankle_rod_A_passive_ball_0" range="-3.14159 3.14159" axis="1 0 0"/>
+                  <body name="PEL19_L_ankle_rod_A_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_L_ankle_rod_A_passive_ball_1" range="-3.14159 3.14159" axis="0 1 0"/>
+                    <body name="PEL19_L_ankle_rod_A">
+                      <inertial pos="4.28501e-08 0.00499772 -0.177485" quat="0.999901 0.01408 -2.85967e-07 1.98968e-05" mass="0.87069" diaginertia="0.00859277 0.00858494 5.35358e-05"/>
+                      <joint name="PEL19_L_ankle_rod_A_passive_ball_2" range="-3.14159 3.14159"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_L_ankle_drive_B" pos="0.072 0 -0.245">
+                <inertial pos="-0.0214028 0.0125502 0.000276897" quat="0.611611 0.336299 -0.625978 0.347832" mass="1.11082" diaginertia="0.00124509 0.0012121 0.000479292"/>
+                <joint name="PEL19_L_ankle_drive_B_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <body name="PEL19_L_ankle_rod_B_spherical_dummy0" pos="0 0.0550169 -8.91089e-06">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_L_ankle_rod_B_passive_ball_0" range="-3.14159 3.14159" axis="1 0 0"/>
+                  <body name="PEL19_L_ankle_rod_B_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_L_ankle_rod_B_passive_ball_1" range="-3.14159 3.14159" axis="0 1 0"/>
+                    <body name="PEL19_L_ankle_rod_B">
+                      <inertial pos="1.61688e-07 0.00498293 -0.117491" quat="0.999774 0.0212617 -8.93839e-07 2.90062e-05" mass="0.51093" diaginertia="0.00260782 0.00259999 3.15006e-05"/>
+                      <joint name="PEL19_L_ankle_rod_B_passive_ball_2" range="-3.14159 3.14159"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_L_ankle_pitch" pos="0 0 -0.43">
+                <inertial pos="1.2829e-09 1.05481e-09 -5.67199e-08" quat="2.0384e-07 0.707107 -1.70063e-07 0.707107" mass="0.537499" diaginertia="0.000436993 0.000340309 0.000185006"/>
+                <joint name="PEL19_L_ankle_pitch_joint" range="-0.436332 0.436332" axis="1 0 0"/>
+                <body name="PEL19_L_ankle_roll">
+                  <inertial pos="9.17914e-08 0.0206854 -0.0561418" quat="0.483547 0.515929 -0.51593 0.483545" mass="1.65945" diaginertia="0.0110757 0.00806572 0.00470728"/>
+                  <joint name="PEL19_L_ankle_roll_joint" range="-0.261799 0.261799" axis="0 1 0"/>
+                  <geom name="L_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="PEL19_R_J1" pos="-0.125 -0.11 0.07">
+        <inertial pos="0.011727 0.0964711 -0.00475644" quat="0.45931 0.47784 -0.4938 0.562907" mass="4.68863" diaginertia="0.0469543 0.0460549 0.0100597"/>
+        <joint name="PEL19_R_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="1 0 0"/>
+        <body name="PEL19_R_J2" pos="0 0.162 -0.01">
+          <inertial pos="-0.0037795 -0.051943 -0.077246" quat="0.540838 -0.142859 0.177263 0.80973" mass="5.11657" diaginertia="0.0381413 0.0366803 0.0118333"/>
+          <joint name="PEL19_R_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
+          <body name="PEL19_R_J3" pos="0 -0.08 -0.165">
+            <inertial pos="-0.00389654 -0.0246094 -0.122735" quat="0.983165 -0.029533 -0.00371138 0.180281" mass="6.95613" diaginertia="0.0708383 0.0692098 0.0222744"/>
+            <joint name="PEL19_R_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
+            <geom name="R_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule"/>
+            <body name="PEL19_R_crank" pos="-0.01 -0.035 -0.135">
+              <inertial pos="-0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 -0.162556 -0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
+              <joint name="PEL19_R_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
+              <body name="PEL19_R_link" pos="-0.0715 -0.0215176 0.0429068">
+                <inertial pos="3.80115e-07 0.0175 -0.085" quat="0.994851 0.101348 1.39193e-09 -1.1594e-09" mass="0.367415" diaginertia="0.00157013 0.00154042 3.58367e-05"/>
+                <joint name="PEL19_R_link_joint" range="-3.14159 3.14159" axis="1 0 0"/>
+              </body>
+            </body>
+            <body name="PEL19_R_knee" pos="0 3.72529e-09 -0.305">
+              <inertial pos="-0.00620519 -0.00590478 -0.141232" quat="0.647057 -0.0217855 -0.0193912 0.761883" mass="7.00413" diaginertia="0.109526 0.106204 0.0149428"/>
+              <joint name="PEL19_R_knee_joint" range="0 2.61799" axis="1 0 0"/>
+              <geom name="R_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule"/>
+              <body name="PEL19_R_ankle_drive_A" pos="0.072 0 -0.125">
+                <inertial pos="-0.0214029 0.0125501 0.000277021" quat="0.611612 0.336301 -0.625977 0.347829" mass="1.11082" diaginertia="0.00124509 0.0012121 0.000479291"/>
+                <joint name="PEL19_R_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <body name="PEL19_R_ankle_rod_A_spherical_dummy0" pos="3.72529e-09 0.0549975 -9.62615e-06">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_R_ankle_rod_A_passive_ball_0" range="-3.14159 3.14159" axis="1 0 0"/>
+                  <body name="PEL19_R_ankle_rod_A_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_R_ankle_rod_A_passive_ball_1" range="-3.14159 3.14159" axis="0 1 0"/>
+                    <body name="PEL19_R_ankle_rod_A">
+                      <inertial pos="-9.75592e-08 0.00500244 -0.17749" quat="0.999901 0.0140802 7.39319e-07 -1.86111e-05" mass="0.8707" diaginertia="0.00859286 0.00858503 5.35361e-05"/>
+                      <joint name="PEL19_R_ankle_rod_A_passive_ball_2" range="-3.14159 3.14159"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_R_ankle_drive_B" pos="-0.072 0 -0.245">
+                <inertial pos="0.0214028 0.0125502 0.000276882" quat="0.347823 0.625973 -0.336309 0.611615" mass="1.11083" diaginertia="0.00124509 0.0012121 0.000479294"/>
+                <joint name="PEL19_R_ankle_drive_B_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <body name="PEL19_R_ankle_rod_B_spherical_dummy0" pos="0 0.0550027 -1.2219e-05">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_R_ankle_rod_B_passive_ball_0" range="-3.14159 3.14159" axis="1 0 0"/>
+                  <body name="PEL19_R_ankle_rod_B_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_R_ankle_rod_B_passive_ball_1" range="-3.14159 3.14159" axis="0 1 0"/>
+                    <body name="PEL19_R_ankle_rod_B">
+                      <inertial pos="-1.91392e-07 0.00499726 -0.117487" quat="0.999774 0.0212613 -1.25111e-07 5.74508e-06" mass="0.510927" diaginertia="0.00260783 0.0026 3.15e-05"/>
+                      <joint name="PEL19_R_ankle_rod_B_passive_ball_2" range="-3.14159 3.14159"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_R_ankle_pitch" pos="0 0 -0.43">
+                <inertial pos="-8.82835e-09 1.05347e-09 -5.67431e-08" quat="2.04971e-07 0.707107 -1.70992e-07 0.707107" mass="0.537499" diaginertia="0.000436993 0.000340309 0.000185006"/>
+                <joint name="PEL19_R_ankle_pitch_joint" range="-0.436332 0.436332" axis="1 0 0"/>
+                <body name="PEL19_R_ankle_roll">
+                  <inertial pos="4.63327e-08 0.0206855 -0.0561418" quat="0.483546 0.515929 -0.51593 0.483546" mass="1.65946" diaginertia="0.0110757 0.00806573 0.0047073"/>
+                  <joint name="PEL19_R_ankle_roll_joint" range="-0.261799 0.261799" axis="0 1 0"/>
+                  <geom name="R_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="W_FIXED">
+        <inertial pos="3.43817e-08 -0.123806 0.369901" quat="0.79183 0.610742 -2.93155e-07 1.88445e-07" mass="6.09387" diaginertia="0.183159 0.153888 0.0537113"/>
+        <body name="W_ROLL" pos="0 -0.028 0.427">
+          <inertial pos="0.072575 -0.0049438 -0.00327069" quat="0.621661 0.328979 -0.623608 0.341209" mass="5.30868" diaginertia="0.0721435 0.0430403 0.0380556"/>
+          <joint name="W_ROLL_joint" range="-1.309 1.309" actuatorfrcrange="-100 100" axis="0 -1 0"/>
+          <body name="W_PITCH">
+            <inertial pos="0.00749037 -1.11733e-06 0.0183362" quat="0.438788 0.554516 0.554441 0.438831" mass="5.41961" diaginertia="0.0239593 0.0212369 0.015331"/>
+            <joint name="W_PITCH_joint" range="-0.523599 0.523599" actuatorfrcrange="-100 100" axis="1 0 0"/>
+            <body name="W_YAW" pos="0 0 0.093">
+              <inertial pos="9.40769e-12 8.67436e-10 -0.00303037" quat="0.000874479 0.707106 -0.000874478 0.707106" mass="1.16461" diaginertia="0.00101722 0.000868666 0.000868665"/>
+              <joint name="W_YAW_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40"/>
+              <body name="upper_payload_20kg" pos="0 8.64267e-10 0.257">
+                <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="20" diaginertia="0.512667 0.470667 0.15"/>
+                <geom name="payload_collision" size="0.12 0.09 0.25" type="box"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="L_knee_distal_pin" body1="PEL19_L_link" body2="PEL19_L_knee" anchor="0 0.035 -0.17"/>
+    <connect name="L_ankle_A_distal_ball" body1="PEL19_L_ankle_rod_A" body2="PEL19_L_ankle_roll" anchor="0 0.01 -0.355"/>
+    <connect name="L_ankle_B_distal_ball" body1="PEL19_L_ankle_rod_B" body2="PEL19_L_ankle_roll" anchor="0 0.00998108 -0.235003"/>
+    <connect name="R_knee_distal_pin" body1="PEL19_R_link" body2="PEL19_R_knee" anchor="0 0.035 -0.17"/>
+    <connect name="R_ankle_A_distal_ball" body1="PEL19_R_ankle_rod_A" body2="PEL19_R_ankle_roll" anchor="0 0.00999996 -0.355"/>
+    <connect name="R_ankle_B_distal_ball" body1="PEL19_R_ankle_rod_B" body2="PEL19_R_ankle_roll" anchor="0 0.01 -0.235"/>
+  </equality>
+
+  <actuator>
+    <general name="PEL19_L_J1" joint="PEL19_L_J1_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="PEL19_L_J2" joint="PEL19_L_J2_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_L_J3" joint="PEL19_L_J3_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_L_crank" joint="PEL19_L_crank_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="PEL19_L_ankle_drive_A" joint="PEL19_L_ankle_drive_A_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_L_ankle_drive_B" joint="PEL19_L_ankle_drive_B_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_R_J1" joint="PEL19_R_J1_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="PEL19_R_J2" joint="PEL19_R_J2_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_R_J3" joint="PEL19_R_J3_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_R_crank" joint="PEL19_R_crank_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="PEL19_R_ankle_drive_A" joint="PEL19_R_ankle_drive_A_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="PEL19_R_ankle_drive_B" joint="PEL19_R_ankle_drive_B_joint" forcelimited="true" forcerange="-40 40"/>
+    <general name="W_PITCH" joint="W_PITCH_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="W_ROLL" joint="W_ROLL_joint" forcelimited="true" forcerange="-100 100"/>
+    <general name="W_YAW" joint="W_YAW_joint" forcelimited="true" forcerange="-40 40"/>
+  </actuator>
+</mujoco>
