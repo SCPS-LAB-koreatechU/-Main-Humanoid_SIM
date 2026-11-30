@@ -21,7 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "omniretarget/models/pandora_v1arm_cad.xml"
-W, H = 640, 720  # same tile size as eval_imitation
+W, H = 640, 480  # same tile size as eval_imitation (W, H)
 COPY = ("type", "dataid", "objtype", "objid", "category", "matid", "texcoord", "segid",
         "size", "pos", "mat", "rgba", "emission", "specular", "shininess", "reflectance")
 
@@ -51,7 +51,7 @@ def main():
   ren = mujoco.Renderer(m, H, W)
   opt = mujoco.MjvOption(); opt.geomgroup[:] = [1, 1, 1, 0, 0, 0]
   ghost = mujoco.MjvScene(m, maxgeom=20000)
-  cam = mujoco.MjvCamera(); cam.distance, cam.azimuth, cam.elevation = 3.0, 160.0, -8.0
+  cam = mujoco.MjvCamera(); cam.distance, cam.azimuth, cam.elevation = 3.4, 160.0, -8.0
   for meth in a.methods:
     k = f"{a.cond}_{meth}_"
     names = [str(n) for n in R[k + "joint_names"]]
