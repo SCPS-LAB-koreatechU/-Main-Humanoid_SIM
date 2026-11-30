@@ -286,6 +286,13 @@ def imitation_env_cfg(
     cfg.rewards["joint_limit"].params["asset_cfg"] = SceneEntityCfg(
       "robot", joint_names=(".*",)
     )
+    if robot.startswith("pandora") and full:
+      # PANDORA references sit on the real joint limits (ankle pitch +-25 deg, waist) for
+      # most frames; with the 0.9 soft-limit factor and the G1-tuned self-collision weight
+      # (-10) the penalties exceeded the tracking reward even when following the reference
+      # exactly, and the policy learned to end episodes within ~5 steps (2026-12-01).
+      cfg.scene.entities["robot"].articulation.soft_joint_pos_limit_factor = 1.0
+      cfg.rewards["self_collisions"].weight = -1.0
 
   if play:
     cfg.episode_length_s = int(1e9)

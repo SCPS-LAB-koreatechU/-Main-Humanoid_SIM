@@ -232,6 +232,25 @@ class Omni:
             rows.append(n @ jc[:2]); hs.append(-(n @ com + c) - margin)
         return rows, hs
 
+    def pelvis_rows(self, zmin, tilt_max_deg):
+        """Extension (not in the paper): pelvis (base_link) height >= zmin and tilt from
+        upright <= tilt_max. PANDORA's ankle pitch (+-25 deg) and knee torque cannot hold the
+        human's deep squat, and the Laplacian alone tilts the pelvis ~47 deg."""
+        rows, hs = [], []
+        if zmin <= 0 and tilt_max_deg >= 180:
+            return rows, hs
+        b = 1  # base_link
+        p = self.d.xpos[b].copy()
+        jp = np.zeros((3, self.nv)); jr = np.zeros((3, self.nv))
+        mujoco.mj_jac(self.m, self.d, jp, jr, p, b)
+        if zmin > 0:  # z + Jz dq >= zmin
+            rows.append(-jp[2]); hs.append(p[2] - zmin)
+        if tilt_max_deg < 180:  # e_z + (w x e)_z >= cos(tilt), e = body z axis
+            e = self.d.xmat[b].reshape(3, 3)[:, 2]
+            gz = e[1] * jr[0] - e[0] * jr[1]
+            rows.append(-gz); hs.append(e[2] - np.cos(np.radians(tilt_max_deg)))
+        return rows, hs
+
     def foot_yaw(self, k):
         R = self.d.geom_xmat[self.feet_g[k]].reshape(3, 3)
         f = -R[:, 1]  # foot forward = -y
@@ -328,6 +347,8 @@ class Omni:
             if a.com_support:  # extension (not in the paper): static balance
                 Gi_c, hc = self.com_rows(a.com_margin)
                 Gi += Gi_c; hi_ += hc
+            Gi_p, hp = self.pelvis_rows(a.pelvis_min, a.pelvis_tilt_max)  # extension: feasibility
+            Gi += Gi_p; hi_ += hp
             Gm = np.array(Gi) if Gi else np.zeros((0, self.nv)); hv = np.array(hi_)
             Ae = np.array(Aeq).reshape(-1, self.nv); be = np.array(beq).ravel()
             if stick_A:
@@ -373,6 +394,8 @@ def main():
     ap.add_argument('--com-support', action='store_true',
                     help='extension: COM xy inside the stance support polygon (slack-penalised)')
     ap.add_argument('--com-margin', type=float, default=0.02)
+    ap.add_argument('--pelvis-min', type=float, default=0.0, help='base_link height lower bound [m] (0: off)')
+    ap.add_argument('--pelvis-tilt-max', type=float, default=180.0, help='base_link tilt from upright [deg]')
     ap.add_argument('--w-slack', type=float, default=1e4, help='collision slack penalty')
     ap.add_argument('--w-floor', type=float, default=50.0, help='stance sole height -> 0 cost')
     ap.add_argument('--scale', choices=['height', 'leg'], default='height')

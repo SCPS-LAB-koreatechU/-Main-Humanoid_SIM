@@ -16,6 +16,7 @@ Supported actor observation terms (mjlab tracking task):
   motion_anchor_ori_b   first two columns of R(q_robot^-1 * q_ref), row-major
   base_lin_vel          (state-estimation variant only)
   base_ang_vel          IMU gyro in the base frame
+  gravity               IMU attitude: R(q_base)^T (0, 0, -1)
   joint_pos             q - q_default
   joint_vel             dq
   actions               previous raw policy output
@@ -69,6 +70,7 @@ class TrackingPolicy:
     "command",
     "motion_anchor_ori_b",
     "base_ang_vel",
+    "gravity",
     "joint_pos",
     "joint_vel",
     "actions",
@@ -93,6 +95,23 @@ class TrackingPolicy:
     self.anchor_idx = self.body_names.index(meta["anchor_body_name"])
     self.num_obs = self.session.get_inputs()[0].shape[1]
     self.nj = len(self.joint_names)
+    # Closed-loop robots (PANDORA): observations cover all joints, actions only the
+    # actuated ones (mjlab metadata lists kp/kd/action_scale for actuated joints in
+    # joint order). action_joint_names: from the metadata if present, else every joint
+    # that is not a passive PANDORA loop joint.
+    if len(self.action_scale) == self.nj:
+      self.action_joint_names = list(self.joint_names)
+    elif "action_joint_names" in meta:
+      self.action_joint_names = _csv(meta, "action_joint_names")
+    else:
+      from pandora_kinematics import is_pandora_motor
+      self.action_joint_names = [n for n in self.joint_names
+                                 if not n.startswith("PEL19_") or is_pandora_motor(n)]
+    self.act_idx = np.array([self.joint_names.index(n) for n in self.action_joint_names])
+    assert len(self.act_idx) == len(self.action_scale) == len(self.kp), (
+      len(self.act_idx), len(self.action_scale), len(self.kp))
+    self.na = len(self.act_idx)
+    self.default_q_act = self.default_q[self.act_idx]
 
     # Pull the whole reference out once (outputs only depend on time_step).
     # The frame count is the first dim of the baked-in joint_pos buffer.
@@ -120,7 +139,7 @@ class TrackingPolicy:
     """Call once when tracking starts. base_quat is the robot's current IMU
     orientation; its yaw is aligned to the reference's first frame."""
     self.t = 0
-    self.last_action = np.zeros(self.nj)
+    self.last_action = np.zeros(self.na)
     if base_quat is None:
       self.yaw_align = np.array([1.0, 0.0, 0.0, 0.0])
     else:
@@ -142,6 +161,8 @@ class TrackingPolicy:
       "command": np.concatenate([self.ref_q[t], self.ref_dq[t]]),
       "motion_anchor_ori_b": _quat_to_mat(rel)[:, :2].reshape(-1),
       "base_ang_vel": gyro,
+      # projected gravity in the base frame (yaw-independent, from the IMU attitude)
+      "gravity": _quat_to_mat(base_quat).T @ np.array([0.0, 0.0, -1.0]),
       "joint_pos": q - self.default_q,
       "joint_vel": dq,
       "actions": self.last_action,
@@ -153,11 +174,12 @@ class TrackingPolicy:
   def step(
     self, q: np.ndarray, dq: np.ndarray, base_quat: np.ndarray, gyro: np.ndarray
   ) -> np.ndarray:
-    """One 50 Hz policy step. Inputs in self.joint_names order; returns joint
-    position targets in the same order. Advances the reference by one frame."""
+    """One 50 Hz policy step. Inputs (all joints) in self.joint_names order; returns
+    position targets for self.action_joint_names (= all joints unless the robot has
+    passive loop joints). Advances the reference by one frame."""
     obs = self.observation(q, dq, base_quat, gyro)
     t_in = np.array([[min(self.t, self.num_steps - 1)]], dtype=np.float32)
     action = self.session.run(["actions"], {"obs": obs[None], "time_step": t_in})[0][0]
     self.last_action = action.astype(np.float64)
     self.t += 1
-    return self.default_q + self.action_scale * self.last_action
+    return self.default_q_act + self.action_scale * self.last_action

@@ -116,7 +116,7 @@ def rollout(method, motion, mass, ckpt, video, device, frame_dir, robot, full):
   scale, tid = aterm._scale, aterm._target_ids
   T = cmd.motion.time_step_total
   obs = venv.get_observations()
-  rec = {k: [] for k in REC}
+  rec = {k: [] for k in REC + REC_POSE}
   if robot == "pandora":  # "arm" metrics = the 15 motor joints (loop joints follow)
     arm = np.zeros(len(ent.joint_names), bool); arm[tid.cpu().numpy()] = True
   else:
@@ -140,6 +140,7 @@ def rollout(method, motion, mass, ckpt, video, device, frame_dir, robot, full):
       rec["root"].append(cmd.robot_anchor_pos_w[0].cpu().numpy())
       rec["root_ref"].append(cmd.anchor_pos_w[0].cpu().numpy())
       g = cmd.robot_anchor_quat_w[0].cpu().numpy()  # tilt from upright
+      rec["quat"].append(g); rec["quat_ref"].append(cmd.anchor_quat_w[0].cpu().numpy())
       rec["tilt"].append(np.degrees(np.arccos(np.clip(1 - 2 * (g[1] ** 2 + g[2] ** 2), -1, 1))))
       if video and i % 2 == 0:
         # raw frames would be ~2.5 GB per method: keep them on disk
@@ -153,6 +154,7 @@ def rollout(method, motion, mass, ckpt, video, device, frame_dir, robot, full):
   else:
     cont = lim
   out["arm_mask"], out["tau_lim"], out["tau_cont"] = arm, lim, cont
+  out["joint_names"] = np.array(ent.joint_names)
   return out, frames, 1.0 / env.step_dt
 
 
@@ -165,6 +167,8 @@ ROBOT_DESC = {
   "pandora": "PANDORA S1 112 kg(다리 + 허리 3축 + 상체 20 kg 박스, 무릎·발목 폐루프), 모터 순간 최대 토크",
 }
 REC = ("q", "q_ref", "hand", "hand_ref", "tau", "act", "root", "root_ref", "tilt")
+# full base pose for offline rendering (tools/render_cad.py); not needed by the metrics
+REC_POSE = ("quat", "quat_ref")
 
 
 def metrics(r, dt):
