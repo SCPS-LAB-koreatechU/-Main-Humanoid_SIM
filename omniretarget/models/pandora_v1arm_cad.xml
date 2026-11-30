@@ -43,35 +43,35 @@
     <material name="leg_right_knee_pitch_visual_material" rgba="0.644721 0.644721 0.644721 0.805901"/>
     <material name="leg_right_ankle_pitch_visual_material" rgba="0.743029 0.743029 0.743029 0.928786"/>
     <material name="leg_right_ankle_roll_visual_material" rgba="0.664849 0.664849 0.664849 0.831061"/>
-    <mesh name="cad_PEL19_L_J1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J1.stl"/>
-    <mesh name="cad_PEL19_L_J2" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J2.stl"/>
-    <mesh name="cad_PEL19_L_J3" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J3.stl"/>
-    <mesh name="cad_PEL19_L_ankle_drive_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_A.stl"/>
-    <mesh name="cad_PEL19_L_ankle_drive_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_B.stl"/>
-    <mesh name="cad_PEL19_L_ankle_pitch" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_pitch.stl"/>
-    <mesh name="cad_PEL19_L_ankle_rod_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_A.stl"/>
-    <mesh name="cad_PEL19_L_ankle_rod_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_B.stl"/>
-    <mesh name="cad_PEL19_L_ankle_roll" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_roll.stl"/>
-    <mesh name="cad_PEL19_L_crank" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_crank.stl"/>
-    <mesh name="cad_PEL19_L_knee" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_knee.stl"/>
-    <mesh name="cad_PEL19_L_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_link.stl"/>
-    <mesh name="cad_PEL19_R_J1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J1.stl"/>
-    <mesh name="cad_PEL19_R_J2" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J2.stl"/>
-    <mesh name="cad_PEL19_R_J3" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J3.stl"/>
-    <mesh name="cad_PEL19_R_ankle_drive_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_A.stl"/>
-    <mesh name="cad_PEL19_R_ankle_drive_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_B.stl"/>
-    <mesh name="cad_PEL19_R_ankle_pitch" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_pitch.stl"/>
-    <mesh name="cad_PEL19_R_ankle_rod_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_A.stl"/>
-    <mesh name="cad_PEL19_R_ankle_rod_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_B.stl"/>
-    <mesh name="cad_PEL19_R_ankle_roll" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_roll.stl"/>
-    <mesh name="cad_PEL19_R_crank" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_crank.stl"/>
-    <mesh name="cad_PEL19_R_knee" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_knee.stl"/>
-    <mesh name="cad_PEL19_R_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_link.stl"/>
-    <mesh name="cad_W_FIXED" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_FIXED.stl"/>
-    <mesh name="cad_W_PITCH" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_PITCH.stl"/>
-    <mesh name="cad_W_ROLL" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_ROLL.stl"/>
-    <mesh name="cad_W_YAW" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_YAW.stl"/>
-    <mesh name="cad_base_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/base_link.stl"/>
+    <mesh name="cad_PEL19_L_J1" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J1.msh"/>
+    <mesh name="cad_PEL19_L_J2" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J2.msh"/>
+    <mesh name="cad_PEL19_L_J3" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J3.msh"/>
+    <mesh name="cad_PEL19_L_ankle_drive_A" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_A.msh"/>
+    <mesh name="cad_PEL19_L_ankle_drive_B" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_B.msh"/>
+    <mesh name="cad_PEL19_L_ankle_pitch" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_pitch.msh"/>
+    <mesh name="cad_PEL19_L_ankle_rod_A" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_A.msh"/>
+    <mesh name="cad_PEL19_L_ankle_rod_B" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_B.msh"/>
+    <mesh name="cad_PEL19_L_ankle_roll" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_roll.msh"/>
+    <mesh name="cad_PEL19_L_crank" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_crank.msh"/>
+    <mesh name="cad_PEL19_L_knee" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_knee.msh"/>
+    <mesh name="cad_PEL19_L_link" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_link.msh"/>
+    <mesh name="cad_PEL19_R_J1" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J1.msh"/>
+    <mesh name="cad_PEL19_R_J2" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J2.msh"/>
+    <mesh name="cad_PEL19_R_J3" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J3.msh"/>
+    <mesh name="cad_PEL19_R_ankle_drive_A" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_A.msh"/>
+    <mesh name="cad_PEL19_R_ankle_drive_B" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_B.msh"/>
+    <mesh name="cad_PEL19_R_ankle_pitch" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_pitch.msh"/>
+    <mesh name="cad_PEL19_R_ankle_rod_A" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_A.msh"/>
+    <mesh name="cad_PEL19_R_ankle_rod_B" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_B.msh"/>
+    <mesh name="cad_PEL19_R_ankle_roll" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_roll.msh"/>
+    <mesh name="cad_PEL19_R_crank" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_crank.msh"/>
+    <mesh name="cad_PEL19_R_knee" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_knee.msh"/>
+    <mesh name="cad_PEL19_R_link" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_link.msh"/>
+    <mesh name="cad_W_FIXED" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_FIXED.msh"/>
+    <mesh name="cad_W_PITCH" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_PITCH.msh"/>
+    <mesh name="cad_W_ROLL" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_ROLL.msh"/>
+    <mesh name="cad_W_YAW" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_YAW.msh"/>
+    <mesh name="cad_base_link" content_type="model/vnd.mujoco.msh" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/base_link.msh"/>
     <mesh name="leg_right_knee_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_knee_pitch_visual.stl"/>
     <mesh name="arm_left_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_elbow_pitch_visual.stl"/>
     <mesh name="leg_left_knee_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_knee_pitch_visual.stl"/>
@@ -256,25 +256,25 @@
       <inertial pos="-6.82386e-07 -0.113183 0.0971156" quat="0.421086 0.568056 0.421086 0.568054" mass="11.4732" diaginertia="0.287525 0.275532 0.0510374"/>
       <joint name="root" type="free"/>
       <geom name="pelvis_collision" size="0.2 0.11 0.1" pos="0 -0.09 0.1" type="box" group="3"/>
-      <geom name="base_link_cad" pos="-1.60462e-17 8.32667e-16 -7.35523e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_base_link"/>
+      <geom name="base_link_cad" pos="3.03577e-18 4.57967e-16 -3.88578e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_base_link"/>
       <site name="imu" pos="0 -0.05 0.1"/>
       <body name="PEL19_L_J1" pos="0.125 -0.11 0.07">
         <inertial pos="-0.011727 0.0964711 -0.00475644" quat="0.563082 0.494131 -0.477642 0.458945" mass="4.68863" diaginertia="0.0469534 0.0460547 0.0100608"/>
         <joint name="PEL19_L_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="-1 0 0"/>
-        <geom name="PEL19_L_J1_cad" pos="6.76542e-17 -6.245e-16 3.64292e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J1"/>
+        <geom name="PEL19_L_J1_cad" pos="8.32667e-17 -7.91034e-16 4.16334e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J1"/>
         <body name="PEL19_L_J2" pos="0 0.162 -0.01">
           <inertial pos="0.00377955 -0.051943 -0.077246" quat="0.810373 -0.177324 0.142794 0.539872" mass="5.11657" diaginertia="0.0381445 0.0366779 0.0118326"/>
           <joint name="PEL19_L_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
-          <geom name="PEL19_L_J2_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J2"/>
+          <geom name="PEL19_L_J2_cad" pos="-1.04083e-17 1.80411e-16 2.63678e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J2"/>
           <body name="PEL19_L_J3" pos="0 -0.08 -0.165">
             <inertial pos="0.00389312 -0.0246102 -0.12274" quat="0.9832 -0.0295088 0.00374537 -0.18009" mass="6.95651" diaginertia="0.0708401 0.0692165 0.0222744"/>
             <joint name="PEL19_L_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
             <geom name="L_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule" group="3"/>
-            <geom name="PEL19_L_J3_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J3"/>
+            <geom name="PEL19_L_J3_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J3"/>
             <body name="PEL19_L_crank" pos="0.01 -0.035 -0.135">
               <inertial pos="0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 0.162556 0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
               <joint name="PEL19_L_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
-              <geom name="PEL19_L_crank_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_crank"/>
+              <geom name="PEL19_L_crank_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_crank"/>
               <body name="PEL19_L_link" pos="0.0715 -0.0215176 0.0429068">
                 <inertial pos="-3.80115e-07 0.0175 -0.085" quat="0.994851 0.101348 -1.39192e-09 1.15932e-09" mass="0.367415" diaginertia="0.00157013 0.00154042 3.58367e-05"/>
                 <joint name="PEL19_L_link_joint" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
@@ -285,7 +285,7 @@
               <inertial pos="0.00620518 -0.00590482 -0.141232" quat="0.761883 0.0193911 0.0217853 0.647058" mass="7.00414" diaginertia="0.109526 0.106204 0.0149428"/>
               <joint name="PEL19_L_knee_joint" range="0 2.61799" armature="0.001" damping="0.1" axis="1 0 0"/>
               <geom name="L_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule" group="3"/>
-              <geom name="PEL19_L_knee_cad" pos="-1.04083e-17 2.42861e-17 4.71845e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_knee"/>
+              <geom name="PEL19_L_knee_cad" pos="-1.25767e-17 2.94903e-17 6.38378e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_knee"/>
               <body name="PEL19_L_ankle_drive_A" pos="-0.072 0 -0.125">
                 <inertial pos="0.0214028 0.0125502 0.000276999" quat="0.347833 0.625978 -0.336299 0.611611" mass="1.11083" diaginertia="0.00124509 0.0012121 0.000479293"/>
                 <joint name="PEL19_L_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
@@ -317,7 +317,7 @@
                     <body name="PEL19_L_ankle_rod_B">
                       <inertial pos="1.61688e-07 0.00498293 -0.117491" quat="0.999774 0.0212617 -8.93839e-07 2.90062e-05" mass="0.51093" diaginertia="0.00260782 0.00259999 3.15006e-05"/>
                       <joint name="PEL19_L_ankle_rod_B_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
-                      <geom name="PEL19_L_ankle_rod_B_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_rod_B"/>
+                      <geom name="PEL19_L_ankle_rod_B_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_rod_B"/>
                     </body>
                   </body>
                 </body>
@@ -330,7 +330,7 @@
                   <inertial pos="9.17914e-08 0.0206854 -0.0561418" quat="0.483547 0.515929 -0.51593 0.483545" mass="1.65945" diaginertia="0.0110757 0.00806572 0.00470728"/>
                   <joint name="PEL19_L_ankle_roll_joint" range="-0.261799 0.261799" armature="0.001" damping="0.1" axis="0 1 0"/>
                   <geom name="L_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box" group="3"/>
-                  <geom name="PEL19_L_ankle_roll_cad" pos="-1.54499e-18 -1.82146e-17 3.747e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_roll"/>
+                  <geom name="PEL19_L_ankle_roll_cad" pos="5.42101e-19 -1.56125e-17 3.05311e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_roll"/>
                 </body>
               </body>
             </body>
@@ -340,16 +340,16 @@
       <body name="PEL19_R_J1" pos="-0.125 -0.11 0.07">
         <inertial pos="0.011727 0.0964711 -0.00475644" quat="0.45931 0.47784 -0.4938 0.562907" mass="4.68863" diaginertia="0.0469543 0.0460549 0.0100597"/>
         <joint name="PEL19_R_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="1 0 0"/>
-        <geom name="PEL19_R_J1_cad" pos="-9.36751e-17 -8.32667e-16 4.77049e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J1"/>
+        <geom name="PEL19_R_J1_cad" pos="-9.88792e-17 -8.46545e-16 4.68375e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J1"/>
         <body name="PEL19_R_J2" pos="0 0.162 -0.01">
           <inertial pos="-0.0037795 -0.051943 -0.077246" quat="0.540838 -0.142859 0.177263 0.80973" mass="5.11657" diaginertia="0.0381413 0.0366803 0.0118333"/>
           <joint name="PEL19_R_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
-          <geom name="PEL19_R_J2_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J2"/>
+          <geom name="PEL19_R_J2_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J2"/>
           <body name="PEL19_R_J3" pos="0 -0.08 -0.165">
             <inertial pos="-0.00389654 -0.0246094 -0.122735" quat="0.983165 -0.029533 -0.00371138 0.180281" mass="6.95613" diaginertia="0.0708383 0.0692098 0.0222744"/>
             <joint name="PEL19_R_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
             <geom name="R_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule" group="3"/>
-            <geom name="PEL19_R_J3_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J3"/>
+            <geom name="PEL19_R_J3_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J3"/>
             <body name="PEL19_R_crank" pos="-0.01 -0.035 -0.135">
               <inertial pos="-0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 -0.162556 -0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
               <joint name="PEL19_R_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
@@ -364,7 +364,7 @@
               <inertial pos="-0.00620519 -0.00590478 -0.141232" quat="0.647057 -0.0217855 -0.0193912 0.761883" mass="7.00413" diaginertia="0.109526 0.106204 0.0149428"/>
               <joint name="PEL19_R_knee_joint" range="0 2.61799" armature="0.001" damping="0.1" axis="1 0 0"/>
               <geom name="R_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule" group="3"/>
-              <geom name="PEL19_R_knee_cad" pos="6.50521e-18 2.42861e-17 4.71845e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_knee"/>
+              <geom name="PEL19_R_knee_cad" pos="9.97466e-18 2.77556e-17 5.82867e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_knee"/>
               <body name="PEL19_R_ankle_drive_A" pos="0.072 0 -0.125">
                 <inertial pos="-0.0214029 0.0125501 0.000277021" quat="0.611612 0.336301 -0.625977 0.347829" mass="1.11082" diaginertia="0.00124509 0.0012121 0.000479291"/>
                 <joint name="PEL19_R_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
@@ -378,7 +378,7 @@
                     <body name="PEL19_R_ankle_rod_A">
                       <inertial pos="-9.75592e-08 0.00500244 -0.17749" quat="0.999901 0.0140802 7.39319e-07 -1.86111e-05" mass="0.8707" diaginertia="0.00859286 0.00858503 5.35361e-05"/>
                       <joint name="PEL19_R_ankle_rod_A_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
-                      <geom name="PEL19_R_ankle_rod_A_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_rod_A"/>
+                      <geom name="PEL19_R_ankle_rod_A_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_rod_A"/>
                     </body>
                   </body>
                 </body>
@@ -409,7 +409,7 @@
                   <inertial pos="4.63327e-08 0.0206855 -0.0561418" quat="0.483546 0.515929 -0.51593 0.483546" mass="1.65946" diaginertia="0.0110757 0.00806573 0.0047073"/>
                   <joint name="PEL19_R_ankle_roll_joint" range="-0.261799 0.261799" armature="0.001" damping="0.1" axis="0 1 0"/>
                   <geom name="R_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box" group="3"/>
-                  <geom name="PEL19_R_ankle_roll_cad" pos="4.93312e-18 4.01155e-18 3.05311e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_roll"/>
+                  <geom name="PEL19_R_ankle_roll_cad" pos="-5.74627e-18 -1.69136e-17 3.53884e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_roll"/>
                 </body>
               </body>
             </body>
@@ -418,11 +418,11 @@
       </body>
       <body name="W_FIXED">
         <inertial pos="3.43817e-08 -0.123806 0.369901" quat="0.79183 0.610742 -2.93155e-07 1.88445e-07" mass="6.09387" diaginertia="0.183159 0.153888 0.0537113"/>
-        <geom name="W_FIXED_cad" pos="-2.71051e-18 2.28983e-16 -1.4988e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_FIXED"/>
+        <geom name="W_FIXED_cad" pos="-1.89735e-19 1.80411e-16 -1.05471e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_FIXED"/>
         <body name="W_ROLL" pos="0 -0.028 0.427">
           <inertial pos="0.072575 -0.0049438 -0.00327069" quat="0.621661 0.328979 -0.623608 0.341209" mass="5.30868" diaginertia="0.0721435 0.0430403 0.0380556"/>
           <joint name="W_ROLL_joint" range="-1.309 1.309" actuatorfrcrange="-100 100" axis="0 -1 0"/>
-          <geom name="W_ROLL_cad" pos="-3.67761e-16 2.47198e-17 6.33174e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_ROLL"/>
+          <geom name="W_ROLL_cad" pos="-3.81639e-16 3.16587e-17 6.59195e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_ROLL"/>
           <body name="W_PITCH">
             <inertial pos="0.00749037 -1.11733e-06 0.0183362" quat="0.438788 0.554516 0.554441 0.438831" mass="5.41961" diaginertia="0.0239593 0.0212369 0.015331"/>
             <joint name="W_PITCH_joint" range="-0.523599 0.523599" actuatorfrcrange="-100 100" axis="1 0 0"/>

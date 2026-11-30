@@ -104,7 +104,7 @@ def get_spec(extra_mass: float = 0.0, cad_visual: bool | None = None) -> mujoco.
 def add_cad_visuals(spec: mujoco.MjSpec) -> None:
   """Attach the CAD mesh of every link that is in the spec; hide the collision
   primitives from rendering (group 3) so the robot looks like the CAD model."""
-  for f in sorted(CAD_DIR.glob("*.stl")):
+  for f in sorted(CAD_DIR.glob("*.msh")):
     body = spec.body(f.stem)
     if body is None:
       continue

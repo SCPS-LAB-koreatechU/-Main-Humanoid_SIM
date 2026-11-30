@@ -26,7 +26,7 @@ def main():
     spec = get_spec(cad_visual=cad); m0 = spec.compile()
     xml = spec.to_xml()
     idx = {}
-    for p in sorted(glob.glob(ROBOTS + '/pandora_s1/meshes_cad/*.stl')) + glob.glob(ROBOTS + '/**/*.stl', recursive=True) + glob.glob(ROBOTS + '/**/*.STL', recursive=True):
+    for p in sorted(glob.glob(ROBOTS + '/pandora_s1/meshes_cad/*.msh')) + glob.glob(ROBOTS + '/**/*.stl', recursive=True) + glob.glob(ROBOTS + '/**/*.STL', recursive=True):
         idx.setdefault(os.path.basename(p), p)
     miss = []
 
