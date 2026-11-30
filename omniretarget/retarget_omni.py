@@ -268,7 +268,7 @@ class Omni:
         return np.stack([X.ravel() + c[0], Y.ravel() + c[1], np.zeros(n * n)], 1)
 
     # ---- one SQP solve
-    def solve(self, j, q_prev, stance_tgt, first=False):
+    def solve(self, j, q_prev, stance_tgt, first=False, flat=(False, False)):
         a, m = self.a, self.m
         src_h = self.s * human_points(j, self.kp_names)
         G = self.ground_frame(j)
@@ -321,10 +321,21 @@ class Omni:
                 mujoco.mj_jac(m, self.d, jp, jr, c, bk)
                 dyaw = (tgt[1] - self.foot_yaw(k) + np.pi) % (2 * np.pi) - np.pi
                 stick_A += [jp[:2], jr[2:3]]; stick_b += [tgt[0] - c[:2], np.array([dyaw])]
-                cs, _ = self.sole_corners(k)  # sole flat on the floor (cost)
+                cs, _ = self.sole_corners(k)  # sole on the floor (cost)
                 for cc in cs:
                     Jc = self.jac(cc, bk)[2]
                     H += a.w_floor * np.outer(Jc, Jc); g += a.w_floor * Jc * cc[2]
+            for k in range(2):
+                # hard flat stance foot (sole normal vertical): without it the Laplacian
+                # left stance feet tilted 5-13 deg (ankle roll at +-15 deg), the robot then
+                # stands on a sole edge and topples even when rigid (2026-12-01)
+                if not flat[k]:
+                    continue
+                gk = self.feet_g[k]; bk = m.geom_bodyid[gk]
+                e = self.d.geom_xmat[gk].reshape(3, 3)[:, 2]
+                jr = np.zeros((3, self.nv)); mujoco.mj_jac(m, self.d, None, jr, self.d.geom_xpos[gk], bk)
+                stick_A += [(e[2] * jr[1] - e[1] * jr[2])[None], (e[0] * jr[2] - e[2] * jr[0])[None]]
+                stick_b += [np.array([-e[0]]), np.array([-e[1]])]
             # inequalities  Gx <= h
             Gi, hi_ = [], []
             for k in range(2):  # sole corners above the floor
@@ -394,6 +405,7 @@ def main():
     ap.add_argument('--com-support', action='store_true',
                     help='extension: COM xy inside the stance support polygon (slack-penalised)')
     ap.add_argument('--com-margin', type=float, default=0.02)
+    ap.add_argument('--no-flat-feet', dest='flat_feet', action='store_false', help='stance soles flat only as a cost')
     ap.add_argument('--pelvis-min', type=float, default=0.0, help='base_link height lower bound [m] (0: off)')
     ap.add_argument('--pelvis-tilt-max', type=float, default=180.0, help='base_link tilt from upright [deg]')
     ap.add_argument('--w-slack', type=float, default=1e4, help='collision slack penalty')
@@ -449,7 +461,8 @@ def main():
                         tgt[k] = om.stance_target(k)
                 else:
                     tgt[k] = None
-        q, info = om.solve(joints[t], q, tgt if t > 0 else [None, None], first=(t == 0))
+        fl = tuple(bool(x) for x in stance[t]) if a.flat_feet else (False, False)
+        q, info = om.solve(joints[t], q, tgt if t > 0 else [None, None], first=(t == 0), flat=fl)
         info.setdefault('slack', 0.0); Q.append(q.copy()); infos.append(info)
         if t % 250 == 0:
             print(f'{t}/{len(joints)} {time.time() - t0:.0f}s E {info["E"]:.4f} relaxed {info["relaxed"]}',
