@@ -21,6 +21,7 @@ AMP | BeyondMimic | live error), reference drawn as a ghost in every pane.
 
 from __future__ import annotations
 
+import os
 import io
 import json
 import multiprocessing as mp
@@ -47,7 +48,7 @@ from mjlab.rl import RslRlVecEnvWrapper  # noqa: E402
 from mjlab.tasks.registry import load_rl_cfg  # noqa: E402
 from mjlab.tasks.tracking.rl import MotionTrackingOnPolicyRunner  # noqa: E402
 
-LOGS = Path("~/mjlab/logs/rsl_rl").expanduser()
+LOGS = Path(os.environ.get("MJLAB_LOGS", "~/mjlab/logs/rsl_rl")).expanduser()
 CAM_VIDEO = Path("~/Desktop/볼류메트릭 영상/260818/mp4/2/untitled 5_cam-011.mp4").expanduser()
 FONT = "/usr/share/fonts/truetype/nanum/NanumSquareRoundB.ttf"
 W, H = 640, 480

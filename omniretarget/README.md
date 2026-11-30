@@ -55,4 +55,23 @@ cd ~/mjlab && uv run python ~/humanoid_sim/motion_tracking/scripts/build_motion.
   구분 불가, RL 결과로 판단.
 
 ## 결과 2 — RL (mjlab, 그룹 9 와 같은 설정)
-학습 중. 실행 이름 `full_pandoraarm_{method}_omniret|omnicom`.
+실행 이름 `full_pandoraarm_{method}_omniret|omnicom`, 3000 it, 2048 env. 평가는 `motion_tracking/tools/eval_imitation.py`
+(처음부터 재생, 리셋 노이즈·종료 조건 없음). AMP omnicom 과 평가는 lab64 A100 에서 실행
+(`MJLAB_LOGS` 로 로그 경로 지정).
+
+넘어짐 [%] (기본 조건, 높이 15 cm·기울기 45° 초과)
+
+| 레퍼런스 | PD 재생 | DeepMimic | AMP | BeyondMimic |
+|---|---|---|---|---|
+| 그룹 9 (기존 결합 리타겟) | 98.6 | 90.7 | 94.3 | 96.7 |
+| OmniRetarget | 100.0 | 99.9 | 99.8 | 99.3 |
+| OmniRetarget + COM | 99.7 | 99.4 | 99.6 | 99.5 |
+
+추종 상실(손 > 25 cm)은 모두 99.6–99.9 %, DM·AMP 토크 포화 100 % 프레임.
+학습 중 평균 에피소드 길이: BM 5.7 스텝(그룹 9 116), DM 43–48(92), AMP 104 (omnicom).
+
+해석: 운동학 품질(미끄러짐 0.69→0.07)은 좋아졌지만 OmniRetarget 은 사람의 깊은 쪼그려앉기
+(골반 중앙값 0.49 m, 기존 0.79 m)를 그대로 보존해 PANDORA 의 토크·관절 범위로는 더 실현하기 어려운
+레퍼런스가 됨. COM 제약은 손·몸통 오차만 일부 줄이고 넘어짐은 못 줄임.
+BM 이 학습 중 리셋 직후 종료되는 원인(깊은 자세에서 RSI 관절 노이즈가 무릎 4절 토글점을 넘김)은 미검증.
+다음 후보: 골반 높이 하한을 둔 재리타겟, 선 자세 구간만으로 비교, 리셋 노이즈 끈 BM 재학습.
