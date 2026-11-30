@@ -1,0 +1,828 @@
+<mujoco model="PANDORA_S1_FULL_MECHANISM_20KG">
+  <compiler angle="radian"/>
+
+  <default>
+    <default class="berkeley-humanoid-lite">
+      <joint armature="0.005" frictionloss="0.1"/>
+      <general biastype="affine" gainprm="50" biasprm="0 -50 1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+    <default class="left_main"/>
+    <default class="right_main"/>
+  </default>
+
+  <asset>
+    <material name="base_visual_material" rgba="0.618701 0.618701 0.618701 0.773376"/>
+    <material name="imu_2_visual_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="arm_left_shoulder_pitch_visual_material" rgba="0.521528 0.521528 0.521528 0.65191"/>
+    <material name="arm_left_shoulder_roll_visual_material" rgba="0.584926 0.584926 0.584926 0.731157"/>
+    <material name="arm_left_shoulder_yaw_visual_material" rgba="0.509959 0.509959 0.509959 0.637449"/>
+    <material name="arm_left_elbow_pitch_visual_material" rgba="0.584926 0.584926 0.584926 0.731157"/>
+    <material name="arm_left_elbow_roll_visual_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="arm_left_hand_link_visual_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="arm_right_shoulder_pitch_visual_material" rgba="0.521528 0.521528 0.521528 0.65191"/>
+    <material name="arm_right_shoulder_roll_visual_material" rgba="0.584926 0.584926 0.584926 0.731157"/>
+    <material name="arm_right_shoulder_yaw_visual_material" rgba="0.509959 0.509959 0.509959 0.637449"/>
+    <material name="arm_right_elbow_pitch_visual_material" rgba="0.584926 0.584926 0.584926 0.731157"/>
+    <material name="arm_right_elbow_roll_visual_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="arm_right_hand_link_visual_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="leg_left_hip_roll_visual_material" rgba="0.559597 0.559597 0.559597 0.699497"/>
+    <material name="leg_left_hip_yaw_visual_material" rgba="0.559547 0.559547 0.559547 0.699434"/>
+    <material name="leg_left_hip_pitch_visual_material" rgba="0.587522 0.587522 0.587522 0.734403"/>
+    <material name="leg_left_knee_pitch_visual_material" rgba="0.644721 0.644721 0.644721 0.805901"/>
+    <material name="leg_left_ankle_pitch_visual_material" rgba="0.743029 0.743029 0.743029 0.928786"/>
+    <material name="leg_left_ankle_roll_visual_material" rgba="0.664849 0.664849 0.664849 0.831061"/>
+    <material name="leg_right_hip_roll_visual_material" rgba="0.559597 0.559597 0.559597 0.699497"/>
+    <material name="leg_right_hip_yaw_visual_material" rgba="0.559547 0.559547 0.559547 0.699434"/>
+    <material name="leg_right_hip_pitch_visual_material" rgba="0.587522 0.587522 0.587522 0.734403"/>
+    <material name="leg_right_knee_pitch_visual_material" rgba="0.644721 0.644721 0.644721 0.805901"/>
+    <material name="leg_right_ankle_pitch_visual_material" rgba="0.743029 0.743029 0.743029 0.928786"/>
+    <material name="leg_right_ankle_roll_visual_material" rgba="0.664849 0.664849 0.664849 0.831061"/>
+    <mesh name="cad_PEL19_L_J1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J1.stl"/>
+    <mesh name="cad_PEL19_L_J2" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J2.stl"/>
+    <mesh name="cad_PEL19_L_J3" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_J3.stl"/>
+    <mesh name="cad_PEL19_L_ankle_drive_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_A.stl"/>
+    <mesh name="cad_PEL19_L_ankle_drive_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_drive_B.stl"/>
+    <mesh name="cad_PEL19_L_ankle_pitch" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_pitch.stl"/>
+    <mesh name="cad_PEL19_L_ankle_rod_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_A.stl"/>
+    <mesh name="cad_PEL19_L_ankle_rod_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_rod_B.stl"/>
+    <mesh name="cad_PEL19_L_ankle_roll" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_ankle_roll.stl"/>
+    <mesh name="cad_PEL19_L_crank" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_crank.stl"/>
+    <mesh name="cad_PEL19_L_knee" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_knee.stl"/>
+    <mesh name="cad_PEL19_L_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_L_link.stl"/>
+    <mesh name="cad_PEL19_R_J1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J1.stl"/>
+    <mesh name="cad_PEL19_R_J2" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J2.stl"/>
+    <mesh name="cad_PEL19_R_J3" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_J3.stl"/>
+    <mesh name="cad_PEL19_R_ankle_drive_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_A.stl"/>
+    <mesh name="cad_PEL19_R_ankle_drive_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_drive_B.stl"/>
+    <mesh name="cad_PEL19_R_ankle_pitch" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_pitch.stl"/>
+    <mesh name="cad_PEL19_R_ankle_rod_A" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_A.stl"/>
+    <mesh name="cad_PEL19_R_ankle_rod_B" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_rod_B.stl"/>
+    <mesh name="cad_PEL19_R_ankle_roll" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_ankle_roll.stl"/>
+    <mesh name="cad_PEL19_R_crank" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_crank.stl"/>
+    <mesh name="cad_PEL19_R_knee" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_knee.stl"/>
+    <mesh name="cad_PEL19_R_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/PEL19_R_link.stl"/>
+    <mesh name="cad_W_FIXED" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_FIXED.stl"/>
+    <mesh name="cad_W_PITCH" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_PITCH.stl"/>
+    <mesh name="cad_W_ROLL" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_ROLL.stl"/>
+    <mesh name="cad_W_YAW" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/W_YAW.stl"/>
+    <mesh name="cad_base_link" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/pandora_s1/meshes_cad/base_link.stl"/>
+    <mesh name="leg_right_knee_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_knee_pitch_visual.stl"/>
+    <mesh name="arm_left_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_elbow_pitch_visual.stl"/>
+    <mesh name="leg_left_knee_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_knee_pitch_visual.stl"/>
+    <mesh name="arm_left_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_shoulder_roll_visual.stl"/>
+    <mesh name="arm_left_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_shoulder_pitch_visual.stl"/>
+    <mesh name="leg_right_ankle_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_ankle_roll_visual.stl"/>
+    <mesh name="arm_right_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_elbow_pitch_visual.stl"/>
+    <mesh name="leg_left_hip_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_hip_roll_visual.stl"/>
+    <mesh name="leg_right_hip_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_hip_roll_visual.stl"/>
+    <mesh name="arm_right_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_shoulder_yaw_visual.stl"/>
+    <mesh name="leg_left_ankle_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_ankle_pitch_visual.stl"/>
+    <mesh name="leg_left_hip_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_hip_yaw_visual.stl"/>
+    <mesh name="arm_right_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_elbow_roll_visual.stl"/>
+    <mesh name="arm_right_hand_link_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_hand_link_visual.stl"/>
+    <mesh name="base_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/base_visual.stl"/>
+    <mesh name="leg_right_ankle_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_ankle_pitch_visual.stl"/>
+    <mesh name="arm_right_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_shoulder_roll_visual.stl"/>
+    <mesh name="leg_left_hip_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_hip_pitch_visual.stl"/>
+    <mesh name="leg_right_hip_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_hip_pitch_visual.stl"/>
+    <mesh name="arm_left_hand_link_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_hand_link_visual.stl"/>
+    <mesh name="arm_left_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_elbow_roll_visual.stl"/>
+    <mesh name="leg_left_ankle_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_left_ankle_roll_visual.stl"/>
+    <mesh name="leg_right_hip_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/leg_right_hip_yaw_visual.stl"/>
+    <mesh name="arm_left_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_left_shoulder_yaw_visual.stl"/>
+    <mesh name="arm_right_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/arm_right_shoulder_pitch_visual.stl"/>
+    <mesh name="imu_2_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl/meshes/imu_2_visual.stl"/>
+    <mesh name="left_meshes__base_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__base_visual.stl"/>
+    <mesh name="left_meshes__imu_2_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__imu_2_visual.stl"/>
+    <mesh name="left_meshes__arm_left_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_pitch_visual.stl"/>
+    <mesh name="left_meshes__arm_left_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_roll_visual.stl"/>
+    <mesh name="left_meshes__arm_left_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_yaw_visual.stl"/>
+    <mesh name="left_meshes__arm_left_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_elbow_pitch_visual.stl"/>
+    <mesh name="left_meshes__arm_left_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_elbow_roll_visual.stl"/>
+    <mesh name="left_meshes__arm_right_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_pitch_visual.stl"/>
+    <mesh name="left_meshes__arm_right_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_roll_visual.stl"/>
+    <mesh name="left_meshes__arm_right_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_yaw_visual.stl"/>
+    <mesh name="left_meshes__arm_right_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_elbow_pitch_visual.stl"/>
+    <mesh name="left_meshes__arm_right_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_elbow_roll_visual.stl"/>
+    <mesh name="left_meshes_adapter__bhl_v1_forearm_adapter_d72" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_adapter__bhl_v1_forearm_adapter_d72.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__forearm_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__forearm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__wrist_lower_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__wrist_lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__wrist_upper_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__wrist_upper_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__index_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__index_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__middle_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__middle_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__ring_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__ring_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__hand-cover_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__hand-cover_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__right__pinky_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__pinky_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Index_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Index_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Index_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Index_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Middle_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Middle_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Midle_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Midle_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Middle_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Ring_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Ring_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Ring_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Ring_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Pinky_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Pinky_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Pinky_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Pinky_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Thumb_Prox_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Prox_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Thumb_Dist_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Dist_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Thumb_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Thumb_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand__right__Thumb_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__forearm_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__forearm_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__wrist_lower_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__wrist_lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__wrist_upper_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__wrist_upper_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__index_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__index_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__middle_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__middle_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__ring_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__ring_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__hand-cover-left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__hand-cover-left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_v1__left__pinky_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__pinky_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Index_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Index_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Index_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Index_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Middle_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Middle_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Midle_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Midle_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Middle_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Ring_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Ring_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Ring_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Ring_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Pinky_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Pinky_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Pinky_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Pinky_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Thumb_Prox_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Prox_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Thumb_Dist_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Dist_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Thumb_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Thumb_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_meshes_dexhand_left__Thumb_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes__base_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__base_visual.stl"/>
+    <mesh name="right_meshes__imu_2_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__imu_2_visual.stl"/>
+    <mesh name="right_meshes__arm_left_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_pitch_visual.stl"/>
+    <mesh name="right_meshes__arm_left_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_roll_visual.stl"/>
+    <mesh name="right_meshes__arm_left_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_yaw_visual.stl"/>
+    <mesh name="right_meshes__arm_left_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_elbow_pitch_visual.stl"/>
+    <mesh name="right_meshes__arm_left_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_elbow_roll_visual.stl"/>
+    <mesh name="right_meshes__arm_right_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_pitch_visual.stl"/>
+    <mesh name="right_meshes__arm_right_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_roll_visual.stl"/>
+    <mesh name="right_meshes__arm_right_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_yaw_visual.stl"/>
+    <mesh name="right_meshes__arm_right_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_elbow_pitch_visual.stl"/>
+    <mesh name="right_meshes__arm_right_elbow_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_elbow_roll_visual.stl"/>
+    <mesh name="right_meshes_adapter__bhl_v1_forearm_adapter_d72" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_adapter__bhl_v1_forearm_adapter_d72.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__forearm_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__forearm_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__wrist_lower_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__wrist_lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__wrist_upper_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__wrist_upper_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__index_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__index_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__middle_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__middle_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__ring_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__ring_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__hand-cover_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__hand-cover_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__right__pinky_bulk_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__right__pinky_bulk_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Index_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Index_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Index_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Index_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Index_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Middle_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Middle_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Midle_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Midle_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Middle_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Middle_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Ring_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Ring_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Ring_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Ring_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Ring_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Pinky_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Pinky_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Pinky_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Pinky_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Pinky_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Thumb_Prox_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Prox_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Thumb_Dist_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Dist_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Thumb_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Thumb_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand__right__Thumb_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand__right__Thumb_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__forearm_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__forearm_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__wrist_lower_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__wrist_lower_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__wrist_upper_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__wrist_upper_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__index_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__index_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__middle_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__middle_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__ring_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__ring_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__hand-cover-left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__hand-cover-left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_v1__left__pinky_bulk_left_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_v1__left__pinky_bulk_left_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Index_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Index_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Index_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Index_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Index_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Middle_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Middle_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Midle_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Midle_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Middle_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Middle_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Ring_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Ring_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Ring_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Ring_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Ring_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Pinky_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Pinky_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Pinky_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Pinky_Knuckle_Cross_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Pinky_Knuckle_Cross_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Thumb_Prox_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Prox_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Thumb_Dist_KC_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Dist_KC_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Thumb_Middle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Middle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Thumb_Tip_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Tip_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_meshes_dexhand_left__Thumb_Knuckle_1" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes_dexhand_left__Thumb_Knuckle_1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="v1vis_meshes__base_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__base_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_left_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_pitch_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_left_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_roll_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_left_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_shoulder_yaw_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_left_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_left_elbow_pitch_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_right_shoulder_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_pitch_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_right_shoulder_roll_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_roll_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_right_shoulder_yaw_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_shoulder_yaw_visual.stl"/>
+    <mesh name="v1vis_meshes__arm_right_elbow_pitch_visual" content_type="model/stl" file="../../motion_tracking/src/bhl_mjlab/robots/bhl_v1arm/meshes/meshes__arm_right_elbow_pitch_visual.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="-6.82386e-07 -0.113183 0.0971156" quat="0.421086 0.568056 0.421086 0.568054" mass="11.4732" diaginertia="0.287525 0.275532 0.0510374"/>
+      <joint name="root" type="free"/>
+      <geom name="pelvis_collision" size="0.2 0.11 0.1" pos="0 -0.09 0.1" type="box" group="3"/>
+      <geom name="base_link_cad" pos="-1.60462e-17 8.32667e-16 -7.35523e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_base_link"/>
+      <site name="imu" pos="0 -0.05 0.1"/>
+      <body name="PEL19_L_J1" pos="0.125 -0.11 0.07">
+        <inertial pos="-0.011727 0.0964711 -0.00475644" quat="0.563082 0.494131 -0.477642 0.458945" mass="4.68863" diaginertia="0.0469534 0.0460547 0.0100608"/>
+        <joint name="PEL19_L_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="-1 0 0"/>
+        <geom name="PEL19_L_J1_cad" pos="6.76542e-17 -6.245e-16 3.64292e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J1"/>
+        <body name="PEL19_L_J2" pos="0 0.162 -0.01">
+          <inertial pos="0.00377955 -0.051943 -0.077246" quat="0.810373 -0.177324 0.142794 0.539872" mass="5.11657" diaginertia="0.0381445 0.0366779 0.0118326"/>
+          <joint name="PEL19_L_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
+          <geom name="PEL19_L_J2_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J2"/>
+          <body name="PEL19_L_J3" pos="0 -0.08 -0.165">
+            <inertial pos="0.00389312 -0.0246102 -0.12274" quat="0.9832 -0.0295088 0.00374537 -0.18009" mass="6.95651" diaginertia="0.0708401 0.0692165 0.0222744"/>
+            <joint name="PEL19_L_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
+            <geom name="L_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule" group="3"/>
+            <geom name="PEL19_L_J3_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_J3"/>
+            <body name="PEL19_L_crank" pos="0.01 -0.035 -0.135">
+              <inertial pos="0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 0.162556 0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
+              <joint name="PEL19_L_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
+              <geom name="PEL19_L_crank_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_crank"/>
+              <body name="PEL19_L_link" pos="0.0715 -0.0215176 0.0429068">
+                <inertial pos="-3.80115e-07 0.0175 -0.085" quat="0.994851 0.101348 -1.39192e-09 1.15932e-09" mass="0.367415" diaginertia="0.00157013 0.00154042 3.58367e-05"/>
+                <joint name="PEL19_L_link_joint" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                <geom name="PEL19_L_link_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_link"/>
+              </body>
+            </body>
+            <body name="PEL19_L_knee" pos="0 3.72529e-09 -0.305">
+              <inertial pos="0.00620518 -0.00590482 -0.141232" quat="0.761883 0.0193911 0.0217853 0.647058" mass="7.00414" diaginertia="0.109526 0.106204 0.0149428"/>
+              <joint name="PEL19_L_knee_joint" range="0 2.61799" armature="0.001" damping="0.1" axis="1 0 0"/>
+              <geom name="L_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule" group="3"/>
+              <geom name="PEL19_L_knee_cad" pos="-1.04083e-17 2.42861e-17 4.71845e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_knee"/>
+              <body name="PEL19_L_ankle_drive_A" pos="-0.072 0 -0.125">
+                <inertial pos="0.0214028 0.0125502 0.000276999" quat="0.347833 0.625978 -0.336299 0.611611" mass="1.11083" diaginertia="0.00124509 0.0012121 0.000479293"/>
+                <joint name="PEL19_L_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <geom name="PEL19_L_ankle_drive_A_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_drive_A"/>
+                <body name="PEL19_L_ankle_rod_A_spherical_dummy0" pos="-3.72529e-09 0.0550022 -1.51396e-05">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_L_ankle_rod_A_passive_ball_0" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                  <body name="PEL19_L_ankle_rod_A_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_L_ankle_rod_A_passive_ball_1" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="0 1 0"/>
+                    <body name="PEL19_L_ankle_rod_A">
+                      <inertial pos="4.28501e-08 0.00499772 -0.177485" quat="0.999901 0.01408 -2.85967e-07 1.98968e-05" mass="0.87069" diaginertia="0.00859277 0.00858494 5.35358e-05"/>
+                      <joint name="PEL19_L_ankle_rod_A_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
+                      <geom name="PEL19_L_ankle_rod_A_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_rod_A"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_L_ankle_drive_B" pos="0.072 0 -0.245">
+                <inertial pos="-0.0214028 0.0125502 0.000276897" quat="0.611611 0.336299 -0.625978 0.347832" mass="1.11082" diaginertia="0.00124509 0.0012121 0.000479292"/>
+                <joint name="PEL19_L_ankle_drive_B_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <geom name="PEL19_L_ankle_drive_B_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_drive_B"/>
+                <body name="PEL19_L_ankle_rod_B_spherical_dummy0" pos="0 0.0550169 -8.91089e-06">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_L_ankle_rod_B_passive_ball_0" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                  <body name="PEL19_L_ankle_rod_B_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_L_ankle_rod_B_passive_ball_1" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="0 1 0"/>
+                    <body name="PEL19_L_ankle_rod_B">
+                      <inertial pos="1.61688e-07 0.00498293 -0.117491" quat="0.999774 0.0212617 -8.93839e-07 2.90062e-05" mass="0.51093" diaginertia="0.00260782 0.00259999 3.15006e-05"/>
+                      <joint name="PEL19_L_ankle_rod_B_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
+                      <geom name="PEL19_L_ankle_rod_B_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_rod_B"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_L_ankle_pitch" pos="0 0 -0.43">
+                <inertial pos="1.2829e-09 1.05481e-09 -5.67199e-08" quat="2.0384e-07 0.707107 -1.70063e-07 0.707107" mass="0.537499" diaginertia="0.000436993 0.000340309 0.000185006"/>
+                <joint name="PEL19_L_ankle_pitch_joint" range="-0.436332 0.436332" armature="0.001" damping="0.1" axis="1 0 0"/>
+                <geom name="PEL19_L_ankle_pitch_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_pitch"/>
+                <body name="PEL19_L_ankle_roll">
+                  <inertial pos="9.17914e-08 0.0206854 -0.0561418" quat="0.483547 0.515929 -0.51593 0.483545" mass="1.65945" diaginertia="0.0110757 0.00806572 0.00470728"/>
+                  <joint name="PEL19_L_ankle_roll_joint" range="-0.261799 0.261799" armature="0.001" damping="0.1" axis="0 1 0"/>
+                  <geom name="L_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box" group="3"/>
+                  <geom name="PEL19_L_ankle_roll_cad" pos="-1.54499e-18 -1.82146e-17 3.747e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_L_ankle_roll"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="PEL19_R_J1" pos="-0.125 -0.11 0.07">
+        <inertial pos="0.011727 0.0964711 -0.00475644" quat="0.45931 0.47784 -0.4938 0.562907" mass="4.68863" diaginertia="0.0469543 0.0460549 0.0100597"/>
+        <joint name="PEL19_R_J1_joint" range="-1.74533 2.26893" actuatorfrcrange="-100 100" axis="1 0 0"/>
+        <geom name="PEL19_R_J1_cad" pos="-9.36751e-17 -8.32667e-16 4.77049e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J1"/>
+        <body name="PEL19_R_J2" pos="0 0.162 -0.01">
+          <inertial pos="-0.0037795 -0.051943 -0.077246" quat="0.540838 -0.142859 0.177263 0.80973" mass="5.11657" diaginertia="0.0381413 0.0366803 0.0118333"/>
+          <joint name="PEL19_R_J2_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40" axis="0 -1 0"/>
+          <geom name="PEL19_R_J2_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J2"/>
+          <body name="PEL19_R_J3" pos="0 -0.08 -0.165">
+            <inertial pos="-0.00389654 -0.0246094 -0.122735" quat="0.983165 -0.029533 -0.00371138 0.180281" mass="6.95613" diaginertia="0.0708383 0.0692098 0.0222744"/>
+            <joint name="PEL19_R_J3_joint" range="-1.0472 1.0472" actuatorfrcrange="-40 40" axis="0 0 -1"/>
+            <geom name="R_thigh_collision" size="0.06 0.115" pos="0 0 -0.165" type="capsule" group="3"/>
+            <geom name="PEL19_R_J3_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_J3"/>
+            <body name="PEL19_R_crank" pos="-0.01 -0.035 -0.135">
+              <inertial pos="-0.0543909 -0.00543369 0.0121554" quat="0.962835 0.213806 -0.162556 -0.0285007" mass="1.33257" diaginertia="0.00162352 0.00132058 0.000630294"/>
+              <joint name="PEL19_R_crank_joint" range="0 2.61799" actuatorfrcrange="-100 100" axis="1 0 0"/>
+              <geom name="PEL19_R_crank_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_crank"/>
+              <body name="PEL19_R_link" pos="-0.0715 -0.0215176 0.0429068">
+                <inertial pos="3.80115e-07 0.0175 -0.085" quat="0.994851 0.101348 1.39193e-09 -1.1594e-09" mass="0.367415" diaginertia="0.00157013 0.00154042 3.58367e-05"/>
+                <joint name="PEL19_R_link_joint" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                <geom name="PEL19_R_link_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_link"/>
+              </body>
+            </body>
+            <body name="PEL19_R_knee" pos="0 3.72529e-09 -0.305">
+              <inertial pos="-0.00620519 -0.00590478 -0.141232" quat="0.647057 -0.0217855 -0.0193912 0.761883" mass="7.00413" diaginertia="0.109526 0.106204 0.0149428"/>
+              <joint name="PEL19_R_knee_joint" range="0 2.61799" armature="0.001" damping="0.1" axis="1 0 0"/>
+              <geom name="R_shank_collision" size="0.05 0.155" pos="0 0 -0.205" type="capsule" group="3"/>
+              <geom name="PEL19_R_knee_cad" pos="6.50521e-18 2.42861e-17 4.71845e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_knee"/>
+              <body name="PEL19_R_ankle_drive_A" pos="0.072 0 -0.125">
+                <inertial pos="-0.0214029 0.0125501 0.000277021" quat="0.611612 0.336301 -0.625977 0.347829" mass="1.11082" diaginertia="0.00124509 0.0012121 0.000479291"/>
+                <joint name="PEL19_R_ankle_drive_A_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <geom name="PEL19_R_ankle_drive_A_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_drive_A"/>
+                <body name="PEL19_R_ankle_rod_A_spherical_dummy0" pos="3.72529e-09 0.0549975 -9.62615e-06">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_R_ankle_rod_A_passive_ball_0" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                  <body name="PEL19_R_ankle_rod_A_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_R_ankle_rod_A_passive_ball_1" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="0 1 0"/>
+                    <body name="PEL19_R_ankle_rod_A">
+                      <inertial pos="-9.75592e-08 0.00500244 -0.17749" quat="0.999901 0.0140802 7.39319e-07 -1.86111e-05" mass="0.8707" diaginertia="0.00859286 0.00858503 5.35361e-05"/>
+                      <joint name="PEL19_R_ankle_rod_A_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
+                      <geom name="PEL19_R_ankle_rod_A_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_rod_A"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_R_ankle_drive_B" pos="-0.072 0 -0.245">
+                <inertial pos="0.0214028 0.0125502 0.000276882" quat="0.347823 0.625973 -0.336309 0.611615" mass="1.11083" diaginertia="0.00124509 0.0012121 0.000479294"/>
+                <joint name="PEL19_R_ankle_drive_B_joint" range="-3.14159 3.14159" actuatorfrcrange="-40 40" axis="1 0 0"/>
+                <geom name="PEL19_R_ankle_drive_B_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_drive_B"/>
+                <body name="PEL19_R_ankle_rod_B_spherical_dummy0" pos="0 0.0550027 -1.2219e-05">
+                  <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                  <joint name="PEL19_R_ankle_rod_B_passive_ball_0" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="1 0 0"/>
+                  <body name="PEL19_R_ankle_rod_B_spherical_dummy1">
+                    <inertial pos="0 0 0" mass="1e-08" diaginertia="1e-12 1e-12 1e-12"/>
+                    <joint name="PEL19_R_ankle_rod_B_passive_ball_1" range="-3.14159 3.14159" armature="0.001" damping="0.1" axis="0 1 0"/>
+                    <body name="PEL19_R_ankle_rod_B">
+                      <inertial pos="-1.91392e-07 0.00499726 -0.117487" quat="0.999774 0.0212613 -1.25111e-07 5.74508e-06" mass="0.510927" diaginertia="0.00260783 0.0026 3.15e-05"/>
+                      <joint name="PEL19_R_ankle_rod_B_passive_ball_2" range="-3.14159 3.14159" armature="0.001" damping="0.1"/>
+                      <geom name="PEL19_R_ankle_rod_B_cad" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_rod_B"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="PEL19_R_ankle_pitch" pos="0 0 -0.43">
+                <inertial pos="-8.82835e-09 1.05347e-09 -5.67431e-08" quat="2.04971e-07 0.707107 -1.70992e-07 0.707107" mass="0.537499" diaginertia="0.000436993 0.000340309 0.000185006"/>
+                <joint name="PEL19_R_ankle_pitch_joint" range="-0.436332 0.436332" armature="0.001" damping="0.1" axis="1 0 0"/>
+                <geom name="PEL19_R_ankle_pitch_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_pitch"/>
+                <body name="PEL19_R_ankle_roll">
+                  <inertial pos="4.63327e-08 0.0206855 -0.0561418" quat="0.483546 0.515929 -0.51593 0.483546" mass="1.65946" diaginertia="0.0110757 0.00806573 0.0047073"/>
+                  <joint name="PEL19_R_ankle_roll_joint" range="-0.261799 0.261799" armature="0.001" damping="0.1" axis="0 1 0"/>
+                  <geom name="R_foot_collision" size="0.066 0.14 0.01" pos="0 -0.035 -0.066" type="box" group="3"/>
+                  <geom name="PEL19_R_ankle_roll_cad" pos="4.93312e-18 4.01155e-18 3.05311e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_PEL19_R_ankle_roll"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="W_FIXED">
+        <inertial pos="3.43817e-08 -0.123806 0.369901" quat="0.79183 0.610742 -2.93155e-07 1.88445e-07" mass="6.09387" diaginertia="0.183159 0.153888 0.0537113"/>
+        <geom name="W_FIXED_cad" pos="-2.71051e-18 2.28983e-16 -1.4988e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_FIXED"/>
+        <body name="W_ROLL" pos="0 -0.028 0.427">
+          <inertial pos="0.072575 -0.0049438 -0.00327069" quat="0.621661 0.328979 -0.623608 0.341209" mass="5.30868" diaginertia="0.0721435 0.0430403 0.0380556"/>
+          <joint name="W_ROLL_joint" range="-1.309 1.309" actuatorfrcrange="-100 100" axis="0 -1 0"/>
+          <geom name="W_ROLL_cad" pos="-3.67761e-16 2.47198e-17 6.33174e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_ROLL"/>
+          <body name="W_PITCH">
+            <inertial pos="0.00749037 -1.11733e-06 0.0183362" quat="0.438788 0.554516 0.554441 0.438831" mass="5.41961" diaginertia="0.0239593 0.0212369 0.015331"/>
+            <joint name="W_PITCH_joint" range="-0.523599 0.523599" actuatorfrcrange="-100 100" axis="1 0 0"/>
+            <geom name="W_PITCH_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_PITCH"/>
+            <body name="W_YAW" pos="0 0 0.093">
+              <inertial pos="9.40769e-12 8.67436e-10 -0.00303037" quat="0.000874479 0.707106 -0.000874478 0.707106" mass="1.16461" diaginertia="0.00101722 0.000868666 0.000868665"/>
+              <joint name="W_YAW_joint" range="-0.785398 0.785398" actuatorfrcrange="-40 40"/>
+              <geom name="W_YAW_cad" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.68 1" density="0" mesh="cad_W_YAW"/>
+              <frame pos="0 0 -0.583" quat="0.707107 0 0 -0.707107">
+                <body name="upper_torso" childclass="berkeley-humanoid-lite">
+                  <inertial pos="-0.0030965 0.000264765 0.675059" quat="0.999822 0.00111319 0.0188498 -1.80767e-05" mass="14.381" diaginertia="0.216058 0.144873 0.102959"/>
+                  <geom name="upper_torso_collision" class="collision" size="0.075 0.07 0.115" pos="0 0 0.71" quat="0.707107 0 0 -0.707107" type="box"/>
+                  <geom pos="-0.0030965 0.000264765 0.675059" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.378685 0.40631 0.372653 0.773376" density="0" mesh="v1vis_meshes__base_visual"/>
+                  <body name="imu_2" pos="0.061722 0 0.68">
+                    <inertial pos="0 0 0.0025" quat="0.5 0.5 -0.5 0.5" mass="0.00197704" diaginertia="1.43815e-07 1.11441e-07 4.06118e-08"/>
+                    <geom class="visual" pos="0 0 0.0025" quat="1 0 0 0" material="imu_2_visual_material" mesh="imu_2_visual"/>
+                    <site name="upper_imu" pos="0 0 0.005" group="3"/>
+                  </body>
+                  <body name="arm_left_shoulder_pitch" pos="0 0.133 0.764028" quat="0.707107 -0.707107 0 0">
+                    <inertial pos="-0.00661228 -8.80749e-05 0.0396144" quat="0.319679 0.617338 0.645584 0.316102" mass="0.342876" diaginertia="0.000260374 0.000232404 0.000210461"/>
+                    <joint name="arm_left_shoulder_pitch_joint" range="-1.5708 0.785398"/>
+                    <geom pos="-0.00661228 -8.80749e-05 0.0396144" quat="0.707105 0.707108 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.441363 0.482355 0.421528 0.65191" density="0" mesh="v1vis_meshes__arm_left_shoulder_pitch_visual"/>
+                    <body name="arm_left_shoulder_roll" pos="0.0255 0 0.043" quat="0.701057 0.092296 0.701057 0.092296">
+                      <inertial pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.679548 0.73363 -0.000139334 -0.000719963" mass="0.443945" diaginertia="0.000698119 0.000569514 0.000364237"/>
+                      <joint name="arm_left_shoulder_roll_joint" range="-0.261799 1.309"/>
+                      <geom pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.560984 0.430459 -0.560986 0.430461" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.553366 0.585026 0.538047 0.731157" density="0" mesh="v1vis_meshes__arm_left_shoulder_roll_visual"/>
+                      <body name="arm_left_shoulder_yaw" pos="0 0.123 -0.0255" quat="0.707107 -0.707107 0 0">
+                        <inertial pos="-0.00781722 -9.17114e-05 0.0409759" quat="0.404492 0.566646 0.595632 0.40065" mass="0.329199" diaginertia="0.000241605 0.000217901 0.000193028"/>
+                        <joint name="arm_left_shoulder_yaw_joint" range="-0.785398 0.785398"/>
+                        <geom name="arm_left_shoulder_yaw_collision" class="collision" size="0.04 0.075" pos="0 0 -0.035" quat="0 0 1 0" type="cylinder"/>
+                        <geom pos="-0.00781722 -9.17114e-05 0.0409759" quat="0.0922969 0.701056 -0.701059 -0.0922973" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.420907 0.463607 0.40026 0.637449" density="0" mesh="v1vis_meshes__arm_left_shoulder_yaw_visual"/>
+                        <body name="arm_left_elbow_pitch" pos="0.0245 0 0.043" quat="0.5 0.5 0.5 0.5">
+                          <inertial pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.679548 0.73363 -0.000139334 -0.000719963" mass="0.443945" diaginertia="0.000698119 0.000569514 0.000364237"/>
+                          <joint name="arm_left_elbow_pitch_joint" range="0 1.5708"/>
+                          <geom pos="-4.00762e-05 0.0737019 -0.0277329" quat="8.07699e-07 -1.05262e-06 -0.793355 0.60876" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.553366 0.585026 0.538047 0.731157" density="0" mesh="v1vis_meshes__arm_left_elbow_pitch_visual"/>
+                          <body name="arm_left_elbow_roll" childclass="main" pos="0 0.123 -0.0255" quat="0.499999 -0.500001 -0.500001 -0.499999">
+                            <inertial pos="0 0 0.005" mass="0.000826239" diaginertia="1.20493e-08 1.20493e-08 1.0328e-08"/>
+                            <joint name="arm_left_elbow_roll_joint" range="-0.785398 0.785398" actuatorfrcrange="-20 20"/>
+                            <geom size="0.03 0.06" pos="0 0 -0.01" quat="1.32679e-06 -1 0 0" type="cylinder" contype="0" conaffinity="0"/>
+                            <geom pos="0 0 0.005" quat="1.73183e-07 1.31544e-06 0.991445 0.130528" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.917647 0.917647 0.917647 1" density="0" mesh="left_meshes__arm_left_elbow_roll_visual"/>
+                            <body name="arm_left_mount" pos="0 0 -0.0019">
+                              <inertial pos="0 0 0.007602" quat="0 0.707107 0 0.707107" mass="0.0447" diaginertia="2.79499e-05 1.43386e-05 1.42718e-05"/>
+                              <geom pos="0 0 0.0019" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.35 0.35 0.38 1" density="0" mesh="left_meshes_adapter__bhl_v1_forearm_adapter_d72"/>
+                              <geom pos="0 0 0.0019" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.35 0.35 0.38 1" mesh="left_meshes_adapter__bhl_v1_forearm_adapter_d72"/>
+                              <body name="arm_left_forearm">
+                                <inertial pos="-0.00456355 0.002489 0.0911937" quat="0.997026 -0.00349 -0.0596538 0.0486595" mass="0.359412" diaginertia="0.0014911 0.00144013 0.000374279"/>
+                                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__forearm_left_1"/>
+                                <geom name="arm_left_forearm_0_collision" quat="1 0 0 0" type="mesh" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__forearm_left_1"/>
+                                <body name="arm_left_wrist_lower" pos="-0.012 -0.0203 0.203">
+                                  <inertial pos="-3.06838e-05 0.0209937 0.0216351" quat="0.5 0.5 -0.5 0.5" mass="0.0511229" diaginertia="2.19567e-05 2.0851e-05 1.86395e-05"/>
+                                  <geom pos="0.012 0.0203 -0.203" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__wrist_lower_1"/>
+                                  <geom pos="0.012 0.0203 -0.203" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__wrist_lower_1"/>
+                                  <body name="arm_left_wrist_upper" pos="-0.01188 0.021 0.029">
+                                    <inertial pos="0.0119435 1.9764e-08 0.00714696" quat="0.707107 0.707107 0 0" mass="0.0191638" diaginertia="5.21274e-06 4.10701e-06 3.47516e-06"/>
+                                    <geom pos="0.02388 -0.0007 -0.232" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__wrist_upper_1"/>
+                                    <geom pos="0.02388 -0.0007 -0.232" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__wrist_upper_1"/>
+                                    <body name="arm_left_index_bulk" pos="0.012 -0.021 0.023266">
+                                      <inertial pos="0.00195383 -0.00573249 0.0431072" quat="0.632069 0.043509 -0.000622486 0.773689" mass="0.016699" diaginertia="1.80737e-05 1.77528e-05 1.1366e-06"/>
+                                      <geom pos="0.01188 0.0203 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__index_bulk_left_1"/>
+                                      <geom name="arm_left_index_bulk_0_collision" pos="0.01188 0.0203 -0.255266" quat="1 0 0 0" type="mesh" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__index_bulk_left_1"/>
+                                      <body name="arm_left_middle_bulk" pos="-4e-06 -0.006 -0.000452">
+                                        <inertial pos="0.0106467 0.0158136 0.0306892" quat="0.825313 -0.140935 -0.0288577 0.546043" mass="0.0366465" diaginertia="4.40866e-05 4.17216e-05 8.49495e-06"/>
+                                        <geom pos="0.011884 0.0263 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__middle_bulk_left_1"/>
+                                        <geom pos="0.011884 0.0263 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__middle_bulk_left_1"/>
+                                        <body name="arm_left_ring_bulk" pos="0 0.029 0">
+                                          <inertial pos="0.00339156 0.0102512 0.0527777" quat="0.507373 0.014453 0.0764654 0.858205" mass="0.0151465" diaginertia="1.18533e-05 1.17888e-05 8.41989e-07"/>
+                                          <geom pos="0.011884 -0.0027 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__ring_bulk_left_1"/>
+                                          <geom pos="0.011884 -0.0027 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__ring_bulk_left_1"/>
+                                          <body name="arm_left_pinky_bulk" pos="0 0.006738 0">
+                                            <inertial pos="0.00272689 0.0221965 0.0364104" quat="0.756837 -0.0155788 0.0771208 0.648851" mass="0.0180357" diaginertia="1.79552e-05 1.76818e-05 1.16812e-06"/>
+                                            <geom pos="0.011884 -0.009438 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__pinky_bulk_left_1"/>
+                                            <geom pos="0.011884 -0.009438 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__pinky_bulk_left_1"/>
+                                            <body name="L_Pinky_Knuckle_Cross_1" pos="-0.00427 0.030808 0.078713">
+                                              <inertial pos="-0.00810732 0.00147627 0.00173611" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                              <geom pos="-0.021743 -0.035807 -0.078606" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Pinky_Knuckle_Cross_1"/>
+                                              <geom pos="-0.021743 -0.035807 -0.078606" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Pinky_Knuckle_Cross_1"/>
+                                              <body name="L_Pinky_Knuckle_1" pos="-0.008147 -0.003385 0.004177">
+                                                <inertial pos="-0.00388036 0.00562806 0.0245207" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                                <geom pos="-0.013596 -0.032422 -0.082783" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Pinky_Knuckle_1"/>
+                                                <geom pos="-0.013596 -0.032422 -0.082783" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Pinky_Knuckle_1"/>
+                                                <body name="L_Pinky_Middle_1" pos="-0.003435 -0.001894 0.045085">
+                                                  <inertial pos="0.000884482 0.00739751 0.0140627" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                                  <geom pos="-0.010161 -0.030528 -0.127868" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Pinky_Middle_1"/>
+                                                  <geom pos="-0.010161 -0.030528 -0.127868" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Pinky_Middle_1"/>
+                                                  <body name="L_Pinky_Tip_1" pos="0.001397 0.004132 0.029977">
+                                                    <inertial pos="0.000555284 0.00279348 0.00705692" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                    <geom pos="-0.011558 -0.03466 -0.157845" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Pinky_Tip_1"/>
+                                                    <geom pos="-0.011558 -0.03466 -0.157845" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Pinky_Tip_1"/>
+                                                    <body name="L_Pinky_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                          <body name="L_Ring_Knuckle_Cross_1" pos="-0.00499 0.015899 0.087076">
+                                            <inertial pos="-0.00825038 0.00072003 0.00153144" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                            <geom pos="-0.018517 -0.015063 -0.087139" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Ring_Knuckle_Cross_1"/>
+                                            <geom pos="-0.018517 -0.015063 -0.087139" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Ring_Knuckle_Cross_1"/>
+                                            <body name="L_Ring_Knuckle_1" pos="-0.007904 -0.004129 0.003972">
+                                              <inertial pos="-0.00499536 0.00519814 0.0244137" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                              <geom pos="-0.010613 -0.010934 -0.091111" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Ring_Knuckle_1"/>
+                                              <geom pos="-0.010613 -0.010934 -0.091111" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Ring_Knuckle_1"/>
+                                              <body name="L_Ring_Middle_1" pos="-0.004376 -0.002292 0.044985">
+                                                <inertial pos="-0.000152611 0.00741963 0.0140781" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                                <geom pos="-0.006237 -0.008642 -0.136096" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Ring_Middle_1"/>
+                                                <geom pos="-0.006237 -0.008642 -0.136096" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Ring_Middle_1"/>
+                                                <body name="L_Ring_Tip_1" pos="0.000259 0.004184 0.030001">
+                                                  <inertial pos="0.000118621 0.00281819 0.00706812" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                  <geom pos="-0.006496 -0.012826 -0.166097" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Ring_Tip_1"/>
+                                                  <geom pos="-0.006496 -0.012826 -0.166097" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Ring_Tip_1"/>
+                                                  <body name="L_Ring_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                        <body name="arm_left_hand_cover" pos="0 -0.012 0">
+                                          <inertial pos="0.000995121 0.0409544 0.0384285" quat="0.792035 0.607606 -0.0228334 -0.0545295" mass="0.0276756" diaginertia="4.78322e-05 3.91247e-05 2.34584e-05"/>
+                                          <geom pos="0.011884 0.0383 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_v1__left__hand-cover-left_1"/>
+                                          <geom pos="0.011884 0.0383 -0.254814" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_v1__left__hand-cover-left_1"/>
+                                        </body>
+                                        <body name="L_Middle_Knuckle_Cross_1" pos="-0.005866 0.02 0.091">
+                                          <inertial pos="-0.008276 -3.3188e-08 0.00156071" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                          <geom pos="-0.017 0.00725 -0.090983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Middle_Knuckle_Cross_1"/>
+                                          <geom pos="-0.017 0.00725 -0.090983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Middle_Knuckle_Cross_1"/>
+                                          <body name="L_Middle_Knuckle_1" pos="-0.0075 -0.0048 0.004">
+                                            <inertial pos="-0.00534235 0.00475153 0.0244313" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                            <geom pos="-0.0095 0.01205 -0.094983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Middle_Knuckle_1"/>
+                                            <geom pos="-0.0095 0.01205 -0.094983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Middle_Knuckle_1"/>
+                                            <body name="L_Middle_Middle_1" pos="-0.004 -0.00265 0.045">
+                                              <inertial pos="-0.000748201 0.00738265 0.0140789" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                              <geom pos="-0.0055 0.0147 -0.139983" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Middle_Middle_1"/>
+                                              <geom pos="-0.0055 0.0147 -0.139983" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Middle_Middle_1"/>
+                                              <body name="L_Midle_Tip_1" pos="0 0.0042 0.03">
+                                                <inertial pos="-0.000102022 0.00282006 0.00706787" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                <geom pos="-0.0055 0.0105 -0.169983" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Midle_Tip_1"/>
+                                                <geom pos="-0.0055 0.0105 -0.169983" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Midle_Tip_1"/>
+                                                <body name="L_Middle_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                        <body name="L_Thumb_Prox_KC_1" pos="0.028048 0.005551 0.010472">
+                                          <inertial pos="-0.00578373 0.00523461 0.00523081" mass="0.0101399" diaginertia="1e-08 1e-08 1e-08"/>
+                                          <geom pos="-0.042207 0.017744 0.001358" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Thumb_Prox_KC_1"/>
+                                          <geom pos="-0.042207 0.017744 0.001358" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Thumb_Prox_KC_1"/>
+                                          <body name="L_Thumb_Dist_KC_1" pos="-0.007225 0.005798 0.00515">
+                                            <inertial pos="0.00732922 3.82412e-05 0.00582818" mass="0.0181735" diaginertia="1e-06 1e-06 1e-06"/>
+                                            <geom pos="-0.034982 0.011946 -0.003792" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Thumb_Dist_KC_1"/>
+                                            <geom pos="-0.034982 0.011946 -0.003792" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Thumb_Dist_KC_1"/>
+                                            <body name="L_Thumb_Knuckle_1" pos="0.005242 -0.0081 0.011134">
+                                              <inertial pos="0.025839 0.00522192 0.00768362" quat="-0.318468 0.423934 -0.136124 0.836856" mass="0.0661369" diaginertia="1.89605e-05 1.7345e-05 3.69446e-06"/>
+                                              <geom pos="-0.040224 0.020046 -0.014926" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Thumb_Knuckle_1"/>
+                                              <geom pos="-0.040224 0.020046 -0.014926" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Thumb_Knuckle_1"/>
+                                              <body name="L_Thumb_Middle_1" pos="0.046855 0.010808 0.021295">
+                                                <inertial pos="0.0133409 -0.00515835 0.0141042" quat="0.617602 0.344336 0.344336 0.617602" mass="0.0424156" diaginertia="5e-06 4.61803e-06 2.38197e-06"/>
+                                                <geom pos="-0.087079 0.009238 -0.036221" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Thumb_Middle_1"/>
+                                                <geom pos="-0.087079 0.009238 -0.036221" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Thumb_Middle_1"/>
+                                                <body name="L_Thumb_Tip_1" pos="0.031506 0.000124 0.024645">
+                                                  <inertial pos="0.00706437 -0.00500439 0.00979733" quat="0.617602 0.344336 0.344336 0.617602" mass="0.0298576" diaginertia="2e-06 2e-06 2e-06"/>
+                                                  <geom pos="-0.118585 0.009114 -0.060866" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Thumb_Tip_1"/>
+                                                  <geom pos="-0.118585 0.009114 -0.060866" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Thumb_Tip_1"/>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                      <body name="L_Index_Knuckle_Cross_1" pos="-0.006893 -0.0101 0.084839">
+                                        <inertial pos="-0.00823677 -0.000724356 0.00160054" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                        <geom pos="-0.01778 0.029123 -0.084894" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Index_Knuckle_Cross_1"/>
+                                        <geom pos="-0.01778 0.029123 -0.084894" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Index_Knuckle_Cross_1"/>
+                                        <body name="L_Index_Knuckle_1" pos="-0.007032 -0.005438 0.004034">
+                                          <inertial pos="-0.00561757 0.00426308 0.0244591" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                          <geom pos="-0.010748 0.034561 -0.088928" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Index_Knuckle_1"/>
+                                          <geom pos="-0.010748 0.034561 -0.088928" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Index_Knuckle_1"/>
+                                          <body name="L_Index_Middle_1" pos="-0.003532 -0.002993 0.045018">
+                                            <inertial pos="-0.0013225 0.00728928 0.0140853" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                            <geom pos="-0.007216 0.037554 -0.133946" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Index_Middle_1"/>
+                                            <geom pos="-0.007216 0.037554 -0.133946" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Index_Middle_1"/>
+                                            <body name="L_Index_Tip_1" pos="-0.000221 0.004184 0.030001">
+                                              <inertial pos="-0.000313568 0.00280065 0.00706972" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                              <geom pos="-0.006995 0.03337 -0.163947" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="left_meshes_dexhand_left__Index_Tip_1"/>
+                                              <geom pos="-0.006995 0.03337 -0.163947" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="left_meshes_dexhand_left__Index_Tip_1"/>
+                                              <body name="L_Index_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="arm_right_shoulder_pitch" pos="0 -0.133 0.764028" quat="0 0 -0.707107 0.707107">
+                    <inertial pos="0.00661228 -1.57066e-05 0.0397088" quat="0.632957 0.316625 0.306327 0.636614" mass="0.342876" diaginertia="0.00026055 0.000233749 0.000209377"/>
+                    <joint name="arm_right_shoulder_pitch_joint" range="-0.785398 1.5708"/>
+                    <geom pos="0.00661228 -1.57066e-05 0.0397088" quat="9.38184e-07 -9.38187e-07 0.707108 -0.707105" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.441363 0.482355 0.421528 0.65191" density="0" mesh="v1vis_meshes__arm_right_shoulder_pitch_visual"/>
+                    <body name="arm_right_shoulder_roll" pos="-0.0255 0 0.043" quat="0.701057 0.092296 -0.701057 -0.092296">
+                      <inertial pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.679548 0.73363 -0.000139334 -0.000719963" mass="0.443945" diaginertia="0.000698119 0.000569514 0.000364237"/>
+                      <joint name="arm_right_shoulder_roll_joint" range="-1.309 0.261799"/>
+                      <geom pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.430457 0.560985 -0.430459 0.560987" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.553366 0.585026 0.538047 0.731157" density="0" mesh="v1vis_meshes__arm_right_shoulder_roll_visual"/>
+                      <body name="arm_right_shoulder_yaw" pos="0 0.123 -0.0255" quat="0 0 -0.707107 -0.707107">
+                        <inertial pos="-0.00781722 -1.63693e-05 0.0404875" quat="0.480073 0.516042 0.529544 0.472033" mass="0.329199" diaginertia="0.00024084 0.000215005 0.000195235"/>
+                        <joint name="arm_right_shoulder_yaw_joint" range="-0.785398 0.785398"/>
+                        <geom name="arm_right_shoulder_yaw_collision" class="collision" size="0.04 0.075" pos="0 0 -0.035" quat="0 -1 0 0" type="cylinder"/>
+                        <geom pos="-0.00781722 -1.63693e-05 0.0404875" quat="0.0922969 -0.701056 -0.701059 0.0922973" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.420907 0.463607 0.40026 0.637449" density="0" mesh="v1vis_meshes__arm_right_shoulder_yaw_visual"/>
+                        <body name="arm_right_elbow_pitch" pos="0.0245 0 0.043" quat="0.5 0.5 0.5 0.5">
+                          <inertial pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.679548 0.73363 -0.000139334 -0.000719963" mass="0.443945" diaginertia="0.000698119 0.000569514 0.000364237"/>
+                          <joint name="arm_right_elbow_pitch_joint" range="-1.5708 0"/>
+                          <geom pos="-4.00762e-05 0.0737019 -0.0277329" quat="0.60876 0.793355 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.553366 0.585026 0.538047 0.731157" density="0" mesh="v1vis_meshes__arm_right_elbow_pitch_visual"/>
+                          <body name="arm_right_elbow_roll" childclass="main" pos="0 0.123 -0.0255" quat="-0.5 0.5 0.500002 0.499998">
+                            <inertial pos="0 0 0.005" mass="0.000826239" diaginertia="1.20493e-08 1.20493e-08 1.0328e-08"/>
+                            <joint name="arm_right_elbow_roll_joint" range="-0.785398 0.785398" actuatorfrcrange="-20 20"/>
+                            <geom size="0.03 0.06" pos="0 0 -0.01" quat="1.32679e-06 -1 0 0" type="cylinder" contype="0" conaffinity="0"/>
+                            <geom pos="0 0 0.005" quat="1.73184e-07 -1.31544e-06 -0.991445 0.130528" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.917647 0.917647 0.917647 1" density="0" mesh="right_meshes__arm_right_elbow_roll_visual"/>
+                            <body name="arm_right_mount" pos="0 0 -0.0019">
+                              <inertial pos="0 0 0.007602" quat="0 0.707107 0 0.707107" mass="0.0447" diaginertia="2.79499e-05 1.43386e-05 1.42718e-05"/>
+                              <geom pos="0 0 0.0019" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.35 0.35 0.38 1" density="0" mesh="right_meshes_adapter__bhl_v1_forearm_adapter_d72"/>
+                              <geom pos="0 0 0.0019" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.35 0.35 0.38 1" mesh="right_meshes_adapter__bhl_v1_forearm_adapter_d72"/>
+                              <body name="arm_right_forearm">
+                                <inertial pos="-0.00456355 -0.002489 0.0911937" quat="0.997026 0.00349 -0.0596538 -0.0486595" mass="0.359412" diaginertia="0.0014911 0.00144013 0.000374279"/>
+                                <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__forearm_1"/>
+                                <geom name="arm_right_forearm_0_collision" quat="1 0 0 0" type="mesh" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__forearm_1"/>
+                                <body name="arm_right_wrist_lower" pos="-0.012 -0.0217 0.203">
+                                  <inertial pos="-3.06838e-05 0.0209937 0.0216351" quat="0.5 0.5 -0.5 0.5" mass="0.0511229" diaginertia="2.19567e-05 2.0851e-05 1.86395e-05"/>
+                                  <geom pos="0.012 0.0217 -0.203" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__wrist_lower_1"/>
+                                  <geom pos="0.012 0.0217 -0.203" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__wrist_lower_1"/>
+                                  <body name="arm_right_wrist_upper" pos="-0.01198 0.021 0.029">
+                                    <inertial pos="0.0119435 1.9764e-08 0.00714696" quat="0.707107 0.707107 0 0" mass="0.0191638" diaginertia="5.21274e-06 4.10701e-06 3.47516e-06"/>
+                                    <geom pos="0.02398 0.0007 -0.232" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__wrist_upper_1"/>
+                                    <geom pos="0.02398 0.0007 -0.232" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__wrist_upper_1"/>
+                                    <body name="arm_right_index_bulk" pos="0.012 0.021 0.023266">
+                                      <inertial pos="0.00195384 0.0057325 0.0431074" quat="0.773689 -0.000622486 0.043509 0.632069" mass="0.0166989" diaginertia="1.80737e-05 1.77528e-05 1.1366e-06"/>
+                                      <geom pos="0.01198 -0.0203 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__index_bulk_1"/>
+                                      <geom name="arm_right_index_bulk_0_collision" pos="0.01198 -0.0203 -0.255266" quat="1 0 0 0" type="mesh" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__index_bulk_1"/>
+                                      <body name="arm_right_middle_bulk" pos="0 0.006 0">
+                                        <inertial pos="0.010647 -0.0158136 0.0306896" quat="0.546043 -0.0288577 -0.140935 0.825313" mass="0.0366466" diaginertia="4.40866e-05 4.17216e-05 8.49495e-06"/>
+                                        <geom pos="0.01198 -0.0263 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__middle_bulk_1"/>
+                                        <geom pos="0.01198 -0.0263 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__middle_bulk_1"/>
+                                        <body name="arm_right_ring_bulk" pos="0 -0.029 0">
+                                          <inertial pos="0.00339181 -0.0102512 0.0527781" quat="0.858205 0.0764654 0.014453 0.507373" mass="0.0151465" diaginertia="1.18533e-05 1.17888e-05 8.41989e-07"/>
+                                          <geom pos="0.01198 0.0027 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__ring_bulk_1"/>
+                                          <geom pos="0.01198 0.0027 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__ring_bulk_1"/>
+                                          <body name="arm_right_pinky_bulk" pos="0 -0.006043 0">
+                                            <inertial pos="0.00272715 -0.0221969 0.0364109" quat="0.648851 0.0771208 -0.0155788 0.756837" mass="0.0180357" diaginertia="1.79552e-05 1.76818e-05 1.16812e-06"/>
+                                            <geom pos="0.01198 0.008743 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__pinky_bulk_1"/>
+                                            <geom pos="0.01198 0.008743 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__pinky_bulk_1"/>
+                                            <body name="right_Pinky_Knuckle_Cross_1" pos="-0.001436 -0.030245 0.078763">
+                                              <inertial pos="-0.00810732 -0.00147627 0.00173611" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                              <geom pos="-0.021743 0.035807 -0.078606" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Pinky_Knuckle_Cross_1"/>
+                                              <geom pos="-0.021743 0.035807 -0.078606" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Pinky_Knuckle_Cross_1"/>
+                                              <body name="right_Pinky_Knuckle_1" pos="-0.008147 0.003385 0.004177">
+                                                <inertial pos="-0.00388036 -0.00562806 0.0245207" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                                <geom pos="-0.013596 0.032422 -0.082783" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Pinky_Knuckle_1"/>
+                                                <geom pos="-0.013596 0.032422 -0.082783" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Pinky_Knuckle_1"/>
+                                                <body name="right_Pinky_Middle_1" pos="-0.003435 0.001894 0.045085">
+                                                  <inertial pos="0.000884482 -0.00739751 0.0140627" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                                  <geom pos="-0.010161 0.030528 -0.127868" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Pinky_Middle_1"/>
+                                                  <geom pos="-0.010161 0.030528 -0.127868" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Pinky_Middle_1"/>
+                                                  <body name="right_Pinky_Tip_1" pos="0.001397 -0.004132 0.029977">
+                                                    <inertial pos="0.000555284 -0.00279348 0.00705692" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                    <geom pos="-0.011558 0.03466 -0.157845" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Pinky_Tip_1"/>
+                                                    <geom pos="-0.011558 0.03466 -0.157845" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Pinky_Tip_1"/>
+                                                    <body name="R_Pinky_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                          <body name="right_Ring_Knuckle_Cross_1" pos="-0.002001 -0.015638 0.087079">
+                                            <inertial pos="-0.00825038 -0.00072003 0.00153144" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                            <geom pos="-0.018517 0.015063 -0.087139" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Ring_Knuckle_Cross_1"/>
+                                            <geom pos="-0.018517 0.015063 -0.087139" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Ring_Knuckle_Cross_1"/>
+                                            <body name="right_Ring_Knuckle_1" pos="-0.007904 0.004129 0.003972">
+                                              <inertial pos="-0.00499536 -0.00519814 0.0244137" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                              <geom pos="-0.010613 0.010934 -0.091111" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Ring_Knuckle_1"/>
+                                              <geom pos="-0.010613 0.010934 -0.091111" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Ring_Knuckle_1"/>
+                                              <body name="right_Ring_Middle_1" pos="-0.004376 0.002292 0.044985">
+                                                <inertial pos="-0.000152611 -0.00741963 0.0140781" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                                <geom pos="-0.006237 0.008642 -0.136096" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Ring_Middle_1"/>
+                                                <geom pos="-0.006237 0.008642 -0.136096" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Ring_Middle_1"/>
+                                                <body name="right_Ring_Tip_1" pos="0.000259 -0.004184 0.030001">
+                                                  <inertial pos="0.000118621 -0.00281819 0.00706812" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                  <geom pos="-0.006496 0.012826 -0.166097" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Ring_Tip_1"/>
+                                                  <geom pos="-0.006496 0.012826 -0.166097" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Ring_Tip_1"/>
+                                                  <body name="R_Ring_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                        <body name="arm_right_hand_cover" pos="0 0.012 0">
+                                          <inertial pos="0.000995368 -0.0409544 0.0384289" quat="0.607606 0.792035 0.0545295 0.0228334" mass="0.0276756" diaginertia="4.78322e-05 3.91247e-05 2.34584e-05"/>
+                                          <geom pos="0.01198 -0.0383 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_v1__right__hand-cover_1"/>
+                                          <geom pos="0.01198 -0.0383 -0.255266" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_v1__right__hand-cover_1"/>
+                                        </body>
+                                        <body name="right_Middle_Knuckle_Cross_1" pos="-0.002866 -0.02 0.091">
+                                          <inertial pos="-0.008276 3.3188e-08 0.00156071" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                          <geom pos="-0.017 -0.00725 -0.090983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Middle_Knuckle_Cross_1"/>
+                                          <geom pos="-0.017 -0.00725 -0.090983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Middle_Knuckle_Cross_1"/>
+                                          <body name="right_Middle_Knuckle_1" pos="-0.0075 0.0048 0.004">
+                                            <inertial pos="-0.00534235 -0.00475153 0.0244313" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                            <geom pos="-0.0095 -0.01205 -0.094983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Middle_Knuckle_1"/>
+                                            <geom pos="-0.0095 -0.01205 -0.094983" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Middle_Knuckle_1"/>
+                                            <body name="right_Middle_Middle_1" pos="-0.004 0.00265 0.045">
+                                              <inertial pos="-0.000748201 -0.00738265 0.0140789" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                              <geom pos="-0.0055 -0.0147 -0.139983" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Middle_Middle_1"/>
+                                              <geom pos="-0.0055 -0.0147 -0.139983" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Middle_Middle_1"/>
+                                              <body name="right_Midle_Tip_1" pos="0 -0.0042 0.03">
+                                                <inertial pos="-0.000102022 -0.00282006 0.00706787" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                                <geom pos="-0.0055 -0.0105 -0.169983" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Midle_Tip_1"/>
+                                                <geom pos="-0.0055 -0.0105 -0.169983" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Midle_Tip_1"/>
+                                                <body name="R_Middle_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                        <body name="right_Thumb_Prox_KC_1" pos="0.026917 -0.00751 0.012735">
+                                          <inertial pos="-0.00578373 -0.00523461 0.00523081" mass="0.0101399" diaginertia="1e-08 1e-08 1e-08"/>
+                                          <geom pos="-0.042207 -0.017744 0.001358" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Thumb_Prox_KC_1"/>
+                                          <geom pos="-0.042207 -0.017744 0.001358" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Thumb_Prox_KC_1"/>
+                                          <body name="right_Thumb_Dist_KC_1" pos="-0.007225 -0.005798 0.00515">
+                                            <inertial pos="0.00732922 -3.82412e-05 0.00582818" mass="0.0181735" diaginertia="1e-06 1e-06 1e-06"/>
+                                            <geom pos="-0.034982 -0.011946 -0.003792" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Thumb_Dist_KC_1"/>
+                                            <geom pos="-0.034982 -0.011946 -0.003792" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Thumb_Dist_KC_1"/>
+                                            <body name="right_Thumb_Knuckle_1" pos="0.005242 0.0081 0.011134">
+                                              <inertial pos="0.025839 -0.00522192 0.00768362" quat="-0.318468 0.423934 -0.136124 0.836856" mass="0.0661369" diaginertia="1.89605e-05 1.7345e-05 3.69446e-06"/>
+                                              <geom pos="-0.040224 -0.020046 -0.014926" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Thumb_Knuckle_1"/>
+                                              <geom pos="-0.040224 -0.020046 -0.014926" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Thumb_Knuckle_1"/>
+                                              <body name="right_Thumb_Middle_1" pos="0.046855 -0.010808 0.021295">
+                                                <inertial pos="0.0133409 0.00515835 0.0141042" quat="0.617602 0.344336 0.344336 0.617602" mass="0.0424156" diaginertia="5e-06 4.61803e-06 2.38197e-06"/>
+                                                <geom pos="-0.087079 -0.009238 -0.036221" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Thumb_Middle_1"/>
+                                                <geom pos="-0.087079 -0.009238 -0.036221" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Thumb_Middle_1"/>
+                                                <body name="right_Thumb_Tip_1" pos="0.031506 -0.000124 0.024645">
+                                                  <inertial pos="0.00706437 0.00500439 0.00979733" quat="0.617602 0.344336 0.344336 0.617602" mass="0.0298576" diaginertia="2e-06 2e-06 2e-06"/>
+                                                  <geom pos="-0.118585 -0.009114 -0.060866" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Thumb_Tip_1"/>
+                                                  <geom pos="-0.118585 -0.009114 -0.060866" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Thumb_Tip_1"/>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                      <body name="right_Index_Knuckle_Cross_1" pos="-0.003905 0.009839 0.084891">
+                                        <inertial pos="-0.00823677 0.000724356 0.00160054" mass="0.018067" diaginertia="1e-06 1e-06 1e-06"/>
+                                        <geom pos="-0.01778 -0.029123 -0.084894" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Index_Knuckle_Cross_1"/>
+                                        <geom pos="-0.01778 -0.029123 -0.084894" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Index_Knuckle_Cross_1"/>
+                                        <body name="right_Index_Knuckle_1" pos="-0.007032 0.005438 0.004034">
+                                          <inertial pos="-0.00561757 -0.00426308 0.0244591" mass="0.0572323" diaginertia="1.2e-05 1.1e-05 2e-06"/>
+                                          <geom pos="-0.010748 -0.034561 -0.088928" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Index_Knuckle_1"/>
+                                          <geom pos="-0.010748 -0.034561 -0.088928" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Index_Knuckle_1"/>
+                                          <body name="right_Index_Middle_1" pos="-0.003532 0.002993 0.045018">
+                                            <inertial pos="-0.0013225 -0.00728928 0.0140853" mass="0.0290556" diaginertia="2e-06 2e-06 1e-06"/>
+                                            <geom pos="-0.007216 -0.037554 -0.133946" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Index_Middle_1"/>
+                                            <geom pos="-0.007216 -0.037554 -0.133946" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Index_Middle_1"/>
+                                            <body name="right_Index_Tip_1" pos="-0.000221 -0.004184 0.030001">
+                                              <inertial pos="-0.000313568 -0.00280065 0.00706972" mass="0.0189959" diaginertia="1e-06 1e-06 1e-08"/>
+                                              <geom pos="-0.006995 -0.03337 -0.163947" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.7 0.7 0.7 1" density="0" mesh="right_meshes_dexhand__right__Index_Tip_1"/>
+                                              <geom pos="-0.006995 -0.03337 -0.163947" type="mesh" contype="0" conaffinity="0" rgba="0.7 0.7 0.7 1" mesh="right_meshes_dexhand__right__Index_Tip_1"/>
+                                              <body name="R_Index_tip_frame" pos="-0.0011 -0.00309 0.0179"/>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </frame>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="L_knee_distal_pin" body1="PEL19_L_link" body2="PEL19_L_knee" anchor="0 0.035 -0.17" solref="0.01" solimp="0.99 0.999 0.0001"/>
+    <connect name="L_ankle_A_distal_ball" body1="PEL19_L_ankle_rod_A" body2="PEL19_L_ankle_roll" anchor="0 0.01 -0.355" solref="0.01" solimp="0.99 0.999 0.0001"/>
+    <connect name="L_ankle_B_distal_ball" body1="PEL19_L_ankle_rod_B" body2="PEL19_L_ankle_roll" anchor="0 0.00998108 -0.235003" solref="0.01" solimp="0.99 0.999 0.0001"/>
+    <connect name="R_knee_distal_pin" body1="PEL19_R_link" body2="PEL19_R_knee" anchor="0 0.035 -0.17" solref="0.01" solimp="0.99 0.999 0.0001"/>
+    <connect name="R_ankle_A_distal_ball" body1="PEL19_R_ankle_rod_A" body2="PEL19_R_ankle_roll" anchor="0 0.00999996 -0.355" solref="0.01" solimp="0.99 0.999 0.0001"/>
+    <connect name="R_ankle_B_distal_ball" body1="PEL19_R_ankle_rod_B" body2="PEL19_R_ankle_roll" anchor="0 0.01 -0.235" solref="0.01" solimp="0.99 0.999 0.0001"/>
+  </equality>
+
+  <sensor>
+    <gyro site="imu" name="imu_ang_vel"/>
+    <velocimeter site="imu" name="imu_lin_vel"/>
+  </sensor>
+</mujoco>

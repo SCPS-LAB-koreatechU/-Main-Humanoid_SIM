@@ -19,6 +19,7 @@ kp 790 / 296. (A first guess of 0.05 / 0.02 gave kp 197 and a ~30 deg static sag
 of the knee under the 112 kg body.)
 """
 
+import os
 from pathlib import Path
 
 import mujoco
@@ -28,6 +29,13 @@ from mjlab.entity import EntityArticulationInfoCfg, EntityCfg
 from mjlab.utils.spec_config import CollisionCfg
 
 XML = Path(__file__).parent / "pandora_s1.xml"
+# Decimated CAD visual meshes, one STL per link (~/humanoid_sim/pandora_s1/build_cad_visual.py).
+# Visual only (no contact, no mass). Off by default for training; PANDORA_CAD_VISUAL=1 turns it on.
+CAD_DIR = Path(__file__).parent / "meshes_cad"
+
+
+def cad_visual_default() -> bool:
+  return os.environ.get("PANDORA_CAD_VISUAL", "0") == "1" and CAD_DIR.is_dir()
 ANCHOR = "base_link"
 FEET = ("PEL19_L_ankle_roll", "PEL19_R_ankle_roll")
 TORSO = "upper_payload_20kg"
@@ -61,7 +69,9 @@ _WAIST_AABB = (
 )
 
 
-def get_spec(extra_mass: float = 0.0) -> mujoco.MjSpec:
+def get_spec(extra_mass: float = 0.0, cad_visual: bool | None = None) -> mujoco.MjSpec:
+  if cad_visual is None:
+    cad_visual = cad_visual_default()
   spec = mujoco.MjSpec.from_file(str(XML))
   if extra_mass:  # unseen-condition test: heavier upper body
     spec.body(TORSO).mass += extra_mass
@@ -75,7 +85,9 @@ def get_spec(extra_mass: float = 0.0) -> mujoco.MjSpec:
   for e in spec.equalities:  # rigid loops under ~100 Nm (default solimp lets the
     e.solref = [0.01, 1.0]    # knee four-bar stretch ~5 mm and the knee buckle)
     e.solimp = [0.99, 0.999, 0.0001, 0.5, 2.0]
-  for body, lo, hi in _WAIST_AABB:  # visual only: the CAD visuals were dropped
+  if cad_visual:
+    add_cad_visuals(spec)
+  for body, lo, hi in ([] if cad_visual else _WAIST_AABB):  # placeholder boxes without CAD
     c = [(a + b) / 2 for a, b in zip(lo, hi)]; h = [(b - a) / 2 for a, b in zip(lo, hi)]
     spec.body(body).add_geom(name=f"{body}_visual", type=mujoco.mjtGeom.mjGEOM_BOX,
                              pos=c, size=h, contype=0, conaffinity=0, group=1,
@@ -87,6 +99,21 @@ def get_spec(extra_mass: float = 0.0) -> mujoco.MjSpec:
   spec.add_sensor(name="imu_lin_vel", type=mujoco.mjtSensor.mjSENS_VELOCIMETER,
                   objtype=mujoco.mjtObj.mjOBJ_SITE, objname="imu")
   return spec
+
+
+def add_cad_visuals(spec: mujoco.MjSpec) -> None:
+  """Attach the CAD mesh of every link that is in the spec; hide the collision
+  primitives from rendering (group 3) so the robot looks like the CAD model."""
+  for f in sorted(CAD_DIR.glob("*.stl")):
+    body = spec.body(f.stem)
+    if body is None:
+      continue
+    spec.add_mesh(name=f"cad_{f.stem}", file=str(f))
+    body.add_geom(name=f"{f.stem}_cad", type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"cad_{f.stem}",
+                  contype=0, conaffinity=0, group=1, density=0, rgba=[0.62, 0.64, 0.68, 1])
+  for g in spec.geoms:
+    if g.name.endswith("_collision"):
+      g.group = 3
 
 
 HOME = EntityCfg.InitialStateCfg(
@@ -107,6 +134,7 @@ COLLISION = CollisionCfg(
 
 
 def get_pandora_robot_cfg(extra_mass: float = 0.0) -> EntityCfg:
+  # cad_visual follows PANDORA_CAD_VISUAL at spec build time (eval / video only)
   return EntityCfg(
     init_state=HOME,
     collisions=(COLLISION,),

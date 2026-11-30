@@ -1,11 +1,13 @@
 """Export the mjlab pandora_arm robot (PANDORA S1 legs/waist + BHL v1arm upper body)
 to a plain MJCF so the retargeter can run outside the mjlab venv (needs mink/daqp).
 
-  cd ~/mjlab && uv run python ~/humanoid_sim/omniretarget/export_model.py
+  cd ~/mjlab && uv run python ~/humanoid_sim/omniretarget/export_model.py [--cad]
+  --cad: also attach the PANDORA CAD visual meshes -> models/pandora_v1arm_cad.xml (rendering)
 """
 import glob
 import os
 import re
+import sys
 
 import mujoco
 
@@ -17,10 +19,14 @@ ROBOTS = os.path.join(HERE, '../motion_tracking/src/bhl_mjlab/robots')
 
 
 def main():
-    spec = get_spec(); m0 = spec.compile()
+    global OUT
+    cad = '--cad' in sys.argv
+    if cad:
+        OUT = OUT.replace('.xml', '_cad.xml')
+    spec = get_spec(cad_visual=cad); m0 = spec.compile()
     xml = spec.to_xml()
     idx = {}
-    for p in glob.glob(ROBOTS + '/**/*.stl', recursive=True) + glob.glob(ROBOTS + '/**/*.STL', recursive=True):
+    for p in sorted(glob.glob(ROBOTS + '/pandora_s1/meshes_cad/*.stl')) + glob.glob(ROBOTS + '/**/*.stl', recursive=True) + glob.glob(ROBOTS + '/**/*.STL', recursive=True):
         idx.setdefault(os.path.basename(p), p)
     miss = []
 

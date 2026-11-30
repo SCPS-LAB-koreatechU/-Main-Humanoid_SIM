@@ -22,7 +22,7 @@ from mjlab.utils.spec_config import CollisionCfg
 
 from bhl_mjlab.robots import pandora_s1 as P
 from bhl_mjlab.robots.bhl_v1arm import (
-  ACTUATOR_WRIST, ACTUATORS_ARM, ARM_ACTION_SCALE, get_v1arm_spec)
+  ACTUATOR_WRIST, ACTUATORS_ARM, ARM_ACTION_SCALE, V1ARM_XML, get_v1arm_spec)
 
 UPPER_TOTAL_KG = 20.0
 BOX = P.TORSO                      # removed
@@ -37,8 +37,9 @@ FOOT_GEOMS = P.FOOT_GEOMS
 _RZ_M90 = [np.sqrt(0.5), 0.0, 0.0, -np.sqrt(0.5)]
 
 
-def get_spec(wrist: bool = False, hand_extra_mass: float = 0.0) -> mujoco.MjSpec:
-  spec = P.get_spec()
+def get_spec(wrist: bool = False, hand_extra_mass: float = 0.0,
+             cad_visual: bool | None = None) -> mujoco.MjSpec:
+  spec = P.get_spec(cad_visual=cad_visual)
   spec.delete(spec.body(BOX))
   up = get_v1arm_spec(full=False, wrist=wrist, hand_extra_mass=hand_extra_mass)
   for e in list(up.sensors) + list(up.actuators):
@@ -61,7 +62,35 @@ def get_spec(wrist: bool = False, hand_extra_mass: float = 0.0) -> mujoco.MjSpec
   for g in spec.geoms:
     if g.name == "base_collision":
       g.name = "upper_torso_collision"
+  _use_v1arm_visuals(spec)
   return spec
+
+
+# get_v1arm_spec() starts from the original BHL model and grafts the v1arm only from
+# the elbow roll down, so the torso and shoulder..elbow-pitch links carried the old BHL
+# visuals (open frame torso). Body frames and masses are identical (checked), so only
+# the visual meshes are swapped for the real v1arm ones (panel torso, v1arm upper arms).
+_V1_VISUAL_BODIES = {"base": TORSO} | {
+  f"arm_{s}_{j}": f"arm_{s}_{j}" for s in ("left", "right")
+  for j in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow_pitch")}
+
+
+def _use_v1arm_visuals(spec: mujoco.MjSpec) -> None:
+  v1 = mujoco.MjSpec.from_file(str(V1ARM_XML))
+  mdir = V1ARM_XML.parent / "meshes"
+  for src, dst in _V1_VISUAL_BODIES.items():
+    body = spec.body(dst)
+    for g in list(body.geoms):
+      if g.type == mujoco.mjtGeom.mjGEOM_MESH and g.contype == 0 and g.conaffinity == 0:
+        spec.delete(g)
+    for g in v1.body(src).geoms:
+      if g.type != mujoco.mjtGeom.mjGEOM_MESH or g.contype or g.conaffinity:
+        continue
+      vm = v1.mesh(g.meshname); name = f"v1vis_{g.meshname}"
+      if spec.mesh(name) is None:
+        spec.add_mesh(name=name, file=str(mdir / vm.file), scale=list(vm.scale))
+      body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, pos=list(g.pos), quat=list(g.quat),
+                    contype=0, conaffinity=0, group=1, density=0, rgba=list(g.rgba))
 
 
 HOME = EntityCfg.InitialStateCfg(
