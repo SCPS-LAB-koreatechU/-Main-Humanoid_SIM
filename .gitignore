@@ -22,3 +22,4 @@ motion_tracking/data/*.png
 motion_tracking/logs/
 # pandora_v1arm: Isaac Sim USD 는 tools/urdf_to_usd.py 로 재생성 (292 MB)
 robots/pandora_v1arm/usd/
+robots/doosan_dexhand/usd/
