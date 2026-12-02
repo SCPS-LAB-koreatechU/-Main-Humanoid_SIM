@@ -1,0 +1,59 @@
+{
+ "PEL19_L_J1": [
+  "meshes/pandora/PEL19_L_J1_0.stl"
+ ],
+ "PEL19_L_J2": [
+  "meshes/pandora/PEL19_L_J2_0.stl"
+ ],
+ "PEL19_L_J3": [
+  "meshes/pandora/PEL19_L_J3_0.stl"
+ ],
+ "PEL19_L_knee": [
+  "meshes/pandora/PEL19_L_knee_0.stl",
+  "meshes/pandora/PEL19_L_knee_1.stl",
+  "meshes/pandora/PEL19_L_knee_2.stl"
+ ],
+ "PEL19_L_ankle_pitch": [
+  "meshes/pandora/PEL19_L_ankle_pitch_0.stl"
+ ],
+ "PEL19_L_ankle_roll": [
+  "meshes/pandora/PEL19_L_ankle_roll_0.stl"
+ ],
+ "PEL19_R_J1": [
+  "meshes/pandora/PEL19_R_J1_0.stl"
+ ],
+ "PEL19_R_J2": [
+  "meshes/pandora/PEL19_R_J2_0.stl"
+ ],
+ "PEL19_R_J3": [
+  "meshes/pandora/PEL19_R_J3_0.stl"
+ ],
+ "PEL19_R_knee": [
+  "meshes/pandora/PEL19_R_knee_0.stl",
+  "meshes/pandora/PEL19_R_knee_1.stl",
+  "meshes/pandora/PEL19_R_knee_2.stl"
+ ],
+ "PEL19_R_ankle_pitch": [
+  "meshes/pandora/PEL19_R_ankle_pitch_0.stl"
+ ],
+ "PEL19_R_ankle_roll": [
+  "meshes/pandora/PEL19_R_ankle_roll_0.stl"
+ ],
+ "base_link": [
+  "meshes/pandora/base_link_0.stl",
+  "meshes/pandora/base_link_1.stl"
+ ],
+ "W_FIXED": [
+  "meshes/pandora/W_FIXED_0.stl"
+ ],
+ "W_PITCH": [
+  "meshes/pandora/W_PITCH_0.stl",
+  "meshes/pandora/W_PITCH_1.stl"
+ ],
+ "W_ROLL": [
+  "meshes/pandora/W_ROLL_0.stl"
+ ],
+ "W_YAW": [
+  "meshes/pandora/W_YAW_0.stl"
+ ]
+}

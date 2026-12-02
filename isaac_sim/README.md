@@ -22,7 +22,8 @@ python3 isaac_sim/imu_twin/compare_imu.py --seconds 10
 
 | 옵션 | 내용 |
 |---|---|
-| `--scene board/bhl` | 보드 단독 / BHL 로봇 |
+| `--scene board/bhl/pandora` | 보드 단독 / BHL 로봇 / 전신(PANDORA 하체 + v1arm 상체, `robots/pandora_v1arm`) |
+| `--imu-mount pelvis/torso` | pandora: 골반 `imu_link`(학습 정책 기준 위치) / 상체 `upper_imu`(BHL 과 같은 위치) |
 | `--no-real` | 실물 없이 정해진 동작(z 0.5 rad/s 회전 + 0.6 rad 기울임) — 센서 자체 검증용 |
 | `--imu-on-link` | bhl: URDF `imu` 링크에 직접 장착 (기본은 base + 오프셋, 아래 참고) |
 | `--duration N` | N 초 후 종료 (첫 렌더 스텝의 셰이더 컴파일 시간은 제외) |
@@ -40,6 +41,23 @@ base 자세 = 실물 쿼터니언. IMU 위치는 URDF `base → imu_2 → imu` =
 | bhl, 실물 정지 | 0.26° / 1.1° | 차이 0.02 rad/s | 9.84 (중력 방향 차 4°) |
 
 `/sim/imu` 약 97 Hz, 헤드리스 렌더 약 35 steps/s. 첫 실행은 셰이더 컴파일로 약 3 분.
+
+### 전신(pandora) 장면 — 2026-12-02 추가
+
+```bash
+isaac_sim/run_isaac.sh robots/pandora_v1arm/tools/urdf_to_usd.py      # 처음 한 번 (USD 는 git 에 없음, 약 20 s)
+isaac_sim/run_isaac.sh isaac_sim/imu_twin/imu_twin.py --scene pandora [--imu-mount torso]
+```
+
+- `base_link` 전방이 −y 라서 센서(x 전방) = base_link 를 z 로 −90° 돌린 축. base 자세 = 실물 쿼터니언 ⊗ 장착 회전⁻¹ 로 넣는다.
+- 허리 관절을 영점에 고정하므로 상체 IMU 축도 같은 방향(x 전방).
+
+| 시험 (`--no-real`, 헤드리스) | 명령 대비 자세 차 | 각속도 | 가속도 크기 | `/sim/imu` (시스템 ROS) |
+|---|---|---|---|---|
+| pelvis | 0.2° 이하 | 0.500 (명령 0.5), x 0.002 | 9.809~9.812 | — |
+| torso | 0.2° 이하 | 0.500, x 0.002 | 9.811 | 93.8 Hz |
+
+실물 IMU(Uno)를 연결한 비교는 아직 안 함 (이날 /dev/ttyACM0 없음). 실물 IMU 를 로봇 어디에 어떤 방향으로 달지 정해지면 `--imu-mount` 값과 오프셋을 맞춘다.
 
 ### 겪은 문제
 - `~/.bashrc` 가 시스템 ROS 를 source → Isaac Sim 내장 rclpy 와 충돌 → `run_isaac.sh` 에서 ROS 환경 변수 제거.

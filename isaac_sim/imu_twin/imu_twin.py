@@ -12,6 +12,10 @@ Isaac Sim IMU 센서(isaacsim.sensors.physics)의 값을 OmniGraph ROS2PublishIm
   board : 보드 = 센서. 보드 자세 = 실물 쿼터니언.
   bhl   : BHL URDF 의 imu 링크(base 에서 x 0.0617, z 0.685, 회전 없음)에 센서가 있다고 보고
           base 자세 = 실물 쿼터니언 (센서 축 = 몸통 축: x 전방, z 위 로 장착했다고 가정).
+  pandora: 전신 robots/pandora_v1arm (PANDORA 하체 + v1arm 상체). base_link 는 전방 −y 라서
+          센서(x 전방) = base_link 를 z 로 −90° 돌린 축. base 자세 = 실물 쿼터니언 ⊗ 장착 회전⁻¹.
+          --imu-mount pelvis : imu_link (base_link 에서 (0, −0.09, 0.10)) — 학습 정책이 쓰는 위치
+          --imu-mount torso  : 상체 upper_imu (upper_torso 에서 (0.0617, 0, 0.685), BHL 과 같은 위치)
 """
 import argparse
 import os
@@ -20,7 +24,8 @@ import threading
 import time
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--scene', choices=['board', 'bhl'], default='board')
+ap.add_argument('--scene', choices=['board', 'bhl', 'pandora'], default='board')
+ap.add_argument('--imu-mount', choices=['pelvis', 'torso'], default='pelvis', help='pandora: 센서 위치')
 ap.add_argument('--headless', action='store_true')
 ap.add_argument('--duration', type=float, default=0.0, help='초, 0 이면 창을 닫을 때까지')
 ap.add_argument('--real-topic', default='/imu')
@@ -61,6 +66,10 @@ BHL_USD = os.path.expanduser(
     '~/Berkeley-Humanoid-Lite/source/berkeley_humanoid_lite_assets/data/robots/'
     'berkeley_humanoid/berkeley_humanoid_lite/usd/berkeley_humanoid_lite.usd')
 IMU_OFFSET_IN_BASE = np.array([0.061722, 0.0, 0.685])   # URDF: base->imu_2 (0.0617,0,0.68) + imu_2->imu (0,0,0.005)
+PANDORA_USD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                           'robots', 'pandora_v1arm', 'usd', 'pandora_v1arm.usd')
+PELVIS_IMU_IN_BASE = np.array([0.0, -0.09, 0.10])         # pandora_v1arm.urdf imu_joint
+Q_MOUNT_PANDORA = np.array([np.sqrt(0.5), 0.0, 0.0, -np.sqrt(0.5)])   # wxyz, z −90°: 센서 x = base_link −y
 
 
 def quat_mul(a, b):  # wxyz
@@ -112,6 +121,28 @@ if args.scene == 'board':
     imu = IMUSensor(prim_path=imu_path, name='board_imu', frequency=100)
     disable_gravity(body_path)
     driver = SingleRigidPrim(body_path)
+    offset = np.zeros(3)
+elif args.scene == 'pandora':
+    root = '/World/Pandora'
+    if not os.path.exists(PANDORA_USD):
+        sys.exit(f'[imu_twin] {PANDORA_USD} 없음 → isaac_sim/run_isaac.sh robots/pandora_v1arm/tools/urdf_to_usd.py 먼저 실행')
+    add_reference_to_stage(PANDORA_USD, root)
+    app.update()
+    center = np.array([0.0, 0.0, 1.3])      # 발이 바닥에 닿지 않게 공중에 (bhl 과 같은 이유)
+    base = find_prim(root, 'base_link', link_only=True)
+    if args.imu_mount == 'pelvis':
+        imu_path = base + '/Imu'
+        imu = IMUSensor(prim_path=imu_path, name='pandora_imu', frequency=100,
+                        translation=PELVIS_IMU_IN_BASE, orientation=Q_MOUNT_PANDORA)
+    else:
+        imu_path = find_prim(root, 'upper_torso', link_only=True) + '/Imu'
+        imu = IMUSensor(prim_path=imu_path, name='pandora_imu', frequency=100, translation=IMU_OFFSET_IN_BASE)
+    print(f'[imu_twin] PANDORA base={base} imu={imu_path} (mount {args.imu_mount})', flush=True)
+    disable_gravity(root)
+    art_root = next(str(p.GetPath()) for p in get_current_stage().Traverse()
+                    if str(p.GetPath()).startswith(root) and p.HasAPI(UsdPhysics.ArticulationRootAPI))
+    driver = SingleArticulation(art_root, name='pandora')
+    world.scene.add(driver)
     offset = np.zeros(3)
 else:
     root = '/World/BHL'
@@ -220,8 +251,11 @@ while app.is_running():
         q, w_body = latest['q'], latest['w']
     if q is not None:
         # 원점(=센서 or base)을 고정점으로 두고 자세 적용, 각속도는 world 좌표로 넣는다
+        q_sensor = q
+        w_world = quat_rotate(q, w_body)          # 센서 축 각속도 -> world
+        if args.scene == 'pandora':                # 센서 자세 -> base_link 자세
+            q = quat_mul(q, Q_MOUNT_PANDORA * np.array([1, -1, -1, -1]))
         driver.set_world_pose(position=center + offset, orientation=q)
-        w_world = quat_rotate(q, w_body)
         if args.scene == 'board':
             driver.set_linear_velocity(np.zeros(3))
             driver.set_angular_velocity(w_world)
@@ -241,7 +275,8 @@ while app.is_running():
         if la is not None and av is not None:
             print(f'[imu_twin]   sim |acc|={np.linalg.norm(np.asarray(la)):7.3f} m/s2  '
                   f'ang_vel={np.round(np.asarray(av), 3)} rad/s'
-                  + (f'  (명령 body ang_vel={np.round(w_body, 3)})' if q is not None else ''), flush=True)
+                  + (f'  (명령 body ang_vel={np.round(w_body, 3)}, 명령 센서 wxyz={np.round(q_sensor, 4)})'
+                     if q is not None else ''), flush=True)
         print(f'[imu_twin] t={now:5.1f}s steps/s={steps / max(now, 1e-3):5.1f} real msgs={latest["n"]} sim imu wxyz='
               f'{np.round(np.asarray(o), 4) if o is not None else None}', flush=True)
         last_log = now
