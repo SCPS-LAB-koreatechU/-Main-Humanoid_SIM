@@ -1,0 +1,20 @@
+{
+ "robot": "h2017",
+ "snap_pi2": true,
+ "n_ok": 2000,
+ "n_fail": 0,
+ "seed": 0,
+ "pos_err_mm": {
+  "mean": 6.431668166750684e-05,
+  "p95": 0.00012665574435301045,
+  "max": 0.00029369582306586645
+ },
+ "rot_err_deg": {
+  "mean": 8.294832413665431e-06,
+  "p95": 1.5272767283331427e-05,
+  "max": 2.7213825715218644e-05
+ },
+ "home_posx_check_mm": 4.882961536542068e-05,
+ "wall_s": 10.804117918014526,
+ "note": "URDF base_link->link_6 vs DRCF fkin (DR_BASE). Controller = emulator unless run on real."
+}
